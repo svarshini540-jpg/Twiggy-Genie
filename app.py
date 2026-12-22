@@ -13,7 +13,12 @@ from mcp.server.auth.middleware.auth_context import get_access_token
 from dotenv import load_dotenv
 import httpx
 load_dotenv()
-DB=os.getenv('DB_PATH','twiggy_official.db')
+DB = os.getenv("DB_PATH", "twiggy_official.db")
+
+os.makedirs(
+    os.path.dirname(os.path.abspath(DB)),
+    exist_ok=True
+)
 def db():
  c=sqlite3.connect(DB,timeout=15); c.row_factory=sqlite3.Row; return c
 
@@ -160,6 +165,26 @@ def cancel_order(order_id:str)->dict:return run('cancel_order',locals())
 async def lifespan(app):
  async with mcp.session_manager.run():yield
 app=FastAPI(lifespan=lifespan)
+@app.get("/health")
+def health_check():
+    try:
+        with db() as c:
+            c.execute("SELECT 1").fetchone()
+
+        return {
+            "status": "healthy",
+            "service": "Twiggy Genie",
+            "version": "7.6.0",
+            "database": "connected",
+            "restaurants": len(restaurants),
+            "dishes": len(dishes)
+        }
+
+    except sqlite3.Error:
+        raise HTTPException(
+            status_code=503,
+            detail="Database unavailable"
+        )
 @app.post('/api/eval/token')
 def eval_token(p:Profile):return create(p)
 @app.post('/api/signup')
@@ -202,4 +227,27 @@ class MCPDispatch:
 app.add_middleware(MCPDispatch)
 from agent import router
 app.include_router(router)
-app.mount('/',StaticFiles(directory='frontend',html=True),name='frontend')
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+
+frontend_candidates = [
+    BASE_DIR / "frontend_dist",
+    BASE_DIR / "frontend-v6" / "dist",
+    BASE_DIR / "frontend",
+]
+
+frontend_directory = next(
+    (path for path in frontend_candidates if path.is_dir()),
+    None
+)
+
+if frontend_directory is not None:
+    app.mount(
+        "/",
+        StaticFiles(
+            directory=str(frontend_directory),
+            html=True
+        ),
+        name="frontend"
+    )
