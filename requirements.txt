@@ -4,3 +4,5 @@ mcp>=1.12,<2
 httpx>=0.28
 python-dotenv>=1
 pytest>=8
+numpy==2.5.5
+scipy==1.18.1
