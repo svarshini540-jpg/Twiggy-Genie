@@ -1,0 +1,56 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# Frontend
+node_modules/
+dist/
+.vite/
+
+# Development backups
+backup*/
+frontend_backup*/
+src_backup*/
+*.zip
+
+# Evaluation outputs and logs
+*.log
+official_eval_results*.json
+semantic_eval_results*.json
+security_eval_results*.json
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+# Legacy source files
+agent_v3.py
+app_v3.py
+
+# Historical evaluation outputs
+*_baseline_results.json
+pilot_*_results.json
+
+# Frontend source backups
+src_backup*/
+frontend_backup*/
