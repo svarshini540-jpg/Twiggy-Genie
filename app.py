@@ -1,3 +1,5 @@
+from urllib.parse import urlparse
+from mcp.server.transport_security import TransportSecuritySettings
 import os, json, sqlite3, secrets, hashlib, time, math, re
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException, Request
@@ -129,7 +131,36 @@ class Verify(TokenVerifier):
  async def verify_token(self,token):
   try:uid,_=user(token);return AccessToken(token=token,client_id=uid,scopes=[])
   except HTTPException:return None
-mcp=FastMCP('Twiggy Genie',stateless_http=True,json_response=True,streamable_http_path='/mcp',token_verifier=Verify(),auth=AuthSettings(issuer_url=AnyHttpUrl(os.getenv('PUBLIC_URL','http://localhost:8000')),resource_server_url=AnyHttpUrl(os.getenv('PUBLIC_URL','http://localhost:8000')+'/mcp')))
+# Allow only loopback and the explicitly configured public service host.
+PUBLIC_URL = os.getenv("PUBLIC_URL", "http://localhost:8000").rstrip("/")
+PUBLIC_HOST = urlparse(PUBLIC_URL).netloc
+if not PUBLIC_HOST or urlparse(PUBLIC_URL).scheme not in ("http", "https"):
+ raise ValueError("PUBLIC_URL must be an absolute HTTP(S) URL")
+
+transport_security = TransportSecuritySettings(
+ enable_dns_rebinding_protection=True,
+ allowed_hosts=list(dict.fromkeys([
+  "localhost", "localhost:*", "127.0.0.1", "127.0.0.1:*",
+  "[::1]", "[::1]:*", PUBLIC_HOST,
+ ])),
+ allowed_origins=list(dict.fromkeys([
+  "http://localhost:8000", "http://localhost:5173",
+  "http://127.0.0.1:8000", "http://127.0.0.1:5173",
+  PUBLIC_URL,
+ ])),
+)
+mcp = FastMCP(
+ "Twiggy Genie",
+ stateless_http=True,
+ json_response=True,
+ streamable_http_path="/mcp",
+ token_verifier=Verify(),
+ auth=AuthSettings(
+  issuer_url=AnyHttpUrl(PUBLIC_URL),
+  resource_server_url=AnyHttpUrl(PUBLIC_URL + "/mcp"),
+ ),
+ transport_security=transport_security,
+)
 def run(name,args):
  access = get_access_token()
  if access is not None:
@@ -174,7 +205,7 @@ def health_check():
         return {
             "status": "healthy",
             "service": "Twiggy Genie",
-            "version": "7.6.0",
+            "version": "7.6.3",
             "database": "connected",
             "restaurants": len(restaurants),
             "dishes": len(dishes)
