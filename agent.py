@@ -1,5 +1,6 @@
 import os,json,re,traceback,asyncio
 from transaction import intent
+from group_planner import group_plan
 from alternative_planner import alternatives
 from constraint_engine import extract, candidates, offer as make_offer
 from memory_store import load_state, save_state
@@ -54,6 +55,12 @@ async def chat(body:dict,req:Request):
        print(f'MCP tool {name} returned non-JSON text: {text}', flush=True)
        return {'error':'Unexpected non-JSON tool response','detail':text}
       return data if isinstance(data,dict) else {'result':data}
+     group=await group_plan(msg,p,call)
+     if group is not None:
+      reply,events=group
+      state.pop('offer',None);state['pending']=None;state['high']=False
+      for name,result in events:yield event('tool',{'name':name,'result':result})
+      yield event('text',reply);return
      alternative=await alternatives(msg,p,call)
      if alternative is not None:
       reply,items,events=alternative
