@@ -76,6 +76,15 @@ def execute(name,args,uid,p):
    if not r['open']:return {'error':'Restaurant is closed'}
    return {'restaurant_id':r['id'],'items':[dict(d,eta=eta(d,p)) for d in D if d['restaurant_id']==r['id'] and safe(d,p)]}
   if name=='view_cart':return cart(c,uid,p)
+  if name=='add_to_cart' and args.get('batch') is not None:
+   from group_cart import validate_batch
+   current=c.execute('SELECT profile FROM users WHERE id=?',(uid,)).fetchone()
+   if not current or json.loads(current[0])!=p:return {'error':'Profile changed; request a fresh plan'}
+   if cart(c,uid,p)['items']:return {'error':'Group selection requires an empty cart; existing cart unchanged'}
+   items,error=validate_batch(args['batch'],p,dishes,restaurants,safe)
+   if error:return {'error':error}
+   c.executemany('INSERT INTO cart VALUES(?,?,?)',[(uid,i,q) for i,q in items])
+   c.execute('DELETE FROM high_ack WHERE uid=?',(uid,));c.execute('DELETE FROM confirmations WHERE uid=?',(uid,));return cart(c,uid,p)
   if name=='add_to_cart':
    d=dishes.get(args['dish_id'].strip().upper()); q=args.get('quantity',1)
    if not d or not isinstance(q,int) or q<0 or q>99:return {'error':'Invalid dish or quantity'}
@@ -134,7 +143,7 @@ def search_restaurants(cuisine:str|None=None,max_price:float|None=None,min_ratin
 @mcp.tool()
 def get_menu(restaurant_id:str)->dict:return run('get_menu',locals())
 @mcp.tool()
-def add_to_cart(dish_id:str,quantity:int=1)->dict:
+def add_to_cart(dish_id:str="",quantity:int=1,batch:list[dict]|None=None)->dict:
  """Set absolute quantity; zero removes the item."""
  return run('add_to_cart',locals())
 @mcp.tool()

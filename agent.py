@@ -55,11 +55,13 @@ async def chat(body:dict,req:Request):
        print(f'MCP tool {name} returned non-JSON text: {text}', flush=True)
        return {'error':'Unexpected non-JSON tool response','detail':text}
       return data if isinstance(data,dict) else {'result':data}
-     group=await group_plan(msg,p,call)
+     group=await group_plan(msg,p,call,state)
      if group is not None:
       reply,events=group
       state.pop('offer',None);state['pending']=None;state['high']=False
       for name,result in events:yield event('tool',{'name':name,'result':result})
+      if state.get('group_offer'):
+       yield event('group_plans',state['group_offer'])
       yield event('text',reply);return
      alternative=await alternatives(msg,p,call)
      if alternative is not None:
