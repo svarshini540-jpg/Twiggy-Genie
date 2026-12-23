@@ -1,17 +1,23 @@
-# Twiggy Genie 10.0 RC1
-Consolidated from the supplied complete archive and subsequent patches through v9.6.2. Includes explicit group selection with server-side guest validation, atomic cart insertion, evaluator evidence import, lazy loading of group and evaluator views, and Docker build targeting frontend-studio.
+# Twiggy Genie v10.0.0 — release notes
 
-## Local setup (PowerShell)
-Extract into a NEW folder. Use Python 3.12 and compatible Node 22+; copy .env.example to .env and configure your own key. Do not publish .env.
+Released code: `3657b53`, tag `v10.0.0`, 23 December 2026. Public deployment: https://twiggy-genie-aywl.onrender.com.
 
-```
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m pytest -q
-Copy-Item .env.example .env
-```
-Edit .env, then run `python -m uvicorn app:app --host 127.0.0.1 --port 8000`. In a second terminal run `cd frontend-studio; npm ci; npm run build; npm run dev`. Open localhost:5174. Docker builds the same frontend. For Render configure PUBLIC_URL, MCP_INTERNAL_URL, PORT and DB_PATH appropriately; free storage is ephemeral.
+## Changes since v7.6.3
+
+- Replaced the legacy frontend with the React/TypeScript `frontend-studio` commerce experience.
+- Added Food Decision Twin, conversational what-if exploration, personalized group allocation, group selection, savings and temporal recovery modules.
+- Added illustrative dish assembly, ingredient photographs and nutrition estimates.
+- Added constraint-aware search recovery and expanded regression/security coverage.
+- Updated Docker to build the active frontend; excluded legacy frontends, local databases, secrets and backups from release tracking.
+
+## Installation and deployment
+
+Follow README.md for local setup. Docker builds the frontend using Node 22 and runs the Python 3.12 backend. Configure LLM_API_KEY privately, LLM_MODEL, LLM_BASE_URL, PUBLIC_URL, MCP_INTERNAL_URL, DB_PATH, PORT and SIMULATED_MEAL_HOURS. For Render use the public HTTPS service URL, internal MCP URL `http://127.0.0.1:10000/mcp`, PORT=10000 and DB_PATH=/app/twiggy_official.db. Set SIMULATED_MEAL_HOURS=0 for benchmark parity. Never commit `.env` or a live database.
 
 ## Verification
-102 unit tests passed in assembly environment; Python syntax checked. Frontend compilation, authenticated live MCP, group endpoint integration, full official/semantic/security evaluations and Docker deployment must be verified on target environment. The assembly environment lacks MCP and installed frontend dependencies. No final benchmark score is claimed. Run evaluations.py, semantic_evaluation.py and security_evaluation.py against the running server; import official_eval_results.json in Evaluator. Review actual transcripts. Group checkout validates guest restrictions at selection; later ordinary cart edits do not preserve guest assignments. Replan after edits. No order is placed by group selection. No guarantee of cross-contact safety. Serving hours, delivery tracking, combo metadata and food images are illustrative/simulated where indicated. Preference scores are heuristic. Group diversity-aware MILP, full group counterfactual optimization, duplicate-plan consolidation and conversational individual-group planning remain unimplemented. Code splitting is partial. Verify dataset redistribution rights before public release.
+
+Final staged local source: 104 regression tests passed. Production health: healthy, version 10.0.0, connected database, 120 restaurants and 3,000 dishes. Both environments executed all 40 intents with zero reported execution errors and zero detected constraint violations. Strict heuristic semantic score: 85% (34 pass, 6 partial). Production median latency: 967 ms. Security: 26 passed, 0 failed, 1 skipped, 0 errors. See COMPETITION-RELEASE.md for evidence and qualifications.
+
+## Known limitations
+
+Confirmation expiry timed test remains skipped. API cost is unmeasured. Semantic results are heuristic and require transcript review. Group assignments are not preserved after ordinary cart edits; replan before checkout. Preference matching is lexical; plans can repeat dishes and solver time limits can restrict results. Full diversity-aware group optimization and conversational individual-group planning are not claimed. Food imagery, nutrition, combo metadata, ETA and delivery lifecycle are illustrative or simulated. No cross-contact guarantee. Free-tier storage may be ephemeral. Frontend code splitting is partial. Dataset redistribution permission must be confirmed. Preliminary credential scans do not replace comprehensive security review.

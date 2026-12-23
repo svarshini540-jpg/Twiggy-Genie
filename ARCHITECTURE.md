@@ -1,2 +1,68 @@
-# Architecture
-Browser -> FastAPI chat -> authenticated Streamable HTTP MCP client -> MCP server -> commerce service -> SQLite. External clients enter through the same MCP server. Browser cart operations use the same commerce service. Passwords use salted scrypt; opaque random bearer tokens identify users. SQL queries scope cart/order records by user. Checkout uses a transaction, snapshot comparison, expiry and one-time confirmation consumption. Restaurant description text is replaced before returning search results. Order lifecycle is derived from elapsed time. The agent excludes place_order from LLM tools and invokes it only after explicit yes. High-value preview requires an extra yes in Genie. External MCP clients must enforce their own human consent. Synthetic data is generated from a fixed seed.
+# Technical architecture — Twiggy Genie v10.0.0
+
+## System boundaries
+
+React/TypeScript/Vite provides the storefront and intelligence views. FastAPI serves the frontend, REST routes and streaming chat. The hybrid agent uses an authenticated Streamable HTTP MCP client; external MCP clients enter through the same server. Browser cart operations use the shared commerce service. Read-only decision modules have no independent order-placement authority. SQLite stores accounts, cart state, confirmation snapshots, orders and contextual memory. Docker builds the frontend and Python runtime in separate stages.
+
+## Data and identity
+
+The supplied JSON/CSV catalogue contains 120 restaurants and 3,000 dishes in Bengaluru, Mumbai, Delhi, Hyderabad, Chennai and Pune. The seed adapter validates unique IDs and restaurant references, maps diet/spice/coordinate fields and preserves original IDs. Separate combo and meal-schedule metadata provide illustrative enrichment. Restaurant descriptions are excluded/replaced in search results to reduce prompt-injection exposure. Passwords use salted scrypt; opaque bearer tokens identify users. Cart and order operations are scoped by user.
+
+## Agent and transaction sequence
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant Genie
+    participant MCP
+    participant Commerce
+    User->>Genie: Request meal
+    Genie->>MCP: Search / menu
+    MCP->>Commerce: Validate profile and retrieve options
+    Commerce-->>Genie: Eligible catalogue evidence
+    Genie-->>User: Recommendations or clarification
+    User->>Genie: Select item
+    Genie->>MCP: Add to cart
+    User->>Genie: Request checkout
+    Genie->>MCP: Preview order
+    MCP-->>Genie: Confirmation snapshot or high-value challenge
+    Genie-->>User: Present total and request consent
+    Note over User,Genie: High-value orders require additional acknowledgement
+    User->>Genie: Explicit placement confirmation
+    Genie->>MCP: Place with valid confirmation ID
+    MCP->>Commerce: Revalidate and consume snapshot atomically
+    Commerce-->>User: Order result via Genie
+```
+
+The deterministic route handles common intents; Gemini is a fallback for language understanding. Tool permissions, duplicate-call suppression and explicit confirmation logic limit model authority. Cart/profile changes invalidate pending confirmation state. Checkout uses a transaction, snapshot comparison, expiry and one-time consumption. High-value orders above INR 2,000 require additional acknowledgement before placement confirmation. External clients must implement human consent themselves. Tracking is derived from elapsed time; cancellation is limited to eligible lifecycle states.
+
+## Food Decision Twin
+
+For eligible catalogue rows, minimize the vector `(price, ETA, 5 - rating)`. A row is Pareto dominated if another is no worse on every objective and strictly better on at least one. The implementation deduplicates equal objective vectors and returns nondominated rows. Hard account restrictions and remaining budget are enforced before flexible what-if analysis. If a requested soft budget or ETA is infeasible, the twin computes additional budget/time requirements within the hard cap. Future availability and lexical substitutes are separate evidence. No cart mutation occurs.
+
+## Personalized group optimization
+
+For each open restaurant, create binary assignment variables `x[i,d]` for eligible guest-dish pairs. Each guest receives one serving. Ineligible diet/allergen pairs are excluded; individual price and ETA limits are checked before optimization. The total price constraint is `sum(price[d] * x[i,d]) <= group_budget`, with prices represented in cents. Maximum ETA and minimum preference satisfaction are auxiliary variables. SciPy MILP solves economical, fastest and balanced objectives separately. Balanced mode combines preference, fairness, cost, ETA and rating. Preference matching is lexical and heuristic, not learned satisfaction. Solver time limits mean optimality across all possible plans is not guaranteed. Group selection is server-validated and atomically inserts a batch into an empty cart; it does not place an order. Subsequent ordinary cart edits do not retain guest assignments.
+
+## Interface reference
+
+| Interface | Purpose |
+|---|---|
+| GET /health | Service version, database and catalogue counts |
+| POST /api/signup, /api/login | Account creation and authentication |
+| GET /api/profile; PUT /api/profile | Profile retrieval and update |
+| POST /api/eval/token | Fresh evaluation identity |
+| POST /api/chat | Streaming assistant |
+| POST /api/catalogue | Catalogue discovery |
+| POST /api/decision-twin | Read-only single-meal simulation |
+| POST /api/group-twin | Group optimization |
+| POST /api/group-select | Validated group cart selection |
+| POST /api/tools/{name} | Shared commerce operations |
+| GET /api/orders | User order history |
+| /mcp | Authenticated Streamable HTTP MCP |
+
+MCP tool signatures are discoverable through `tools/list`; consult FastAPI `/docs` for REST schemas. The tools are search_restaurants, get_menu, add_to_cart, view_cart, preview_order, place_order, track_order and cancel_order.
+
+## Safety boundaries and residual risks
+
+Account restrictions are deterministic; model text and catalogue descriptions are untrusted. Listed allergens do not establish real-world cross-contact safety. Temporary language constraints are not equivalent to a formal proof of enforcement for every possible prompt. The executed security suite covers authentication, ownership, replay, cart changes, budget, diet/allergens, high-value acknowledgement and selected injection scenarios; it is not a comprehensive penetration test. Confirmation expiry was not exercised in the reported timed suite. SQLite persistence on the free cloud service is not guaranteed. Nutrition, food imagery, ETA, meal schedules and delivery stages are estimates or simulations. See COMPETITION-RELEASE.md for measured evidence.
