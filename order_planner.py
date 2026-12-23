@@ -17,7 +17,7 @@ def parse_order(message):
 def options(result,kind,quantity,budget):
     if result.get('error'):return []
     items=result.get('items',[]) if kind=='restaurant' else [d for r in result.get('restaurants',[]) for d in r.get('matches',[])]
-    return sorted((d for d in items if d['price']*quantity<=budget),key=lambda d:(d['price'],d['eta'],d['id']))
+    return sorted((d for d in items if d['price']*quantity<=budget and d.get('available',True)),key=lambda d:(d['price'],d['eta'],d['id']))
 
 async def route_order(message, profile, call, state=None):
     """Catalogue planning and explicit selection of a previously offered dish."""
@@ -45,7 +45,7 @@ async def route_order(message, profile, call, state=None):
     result = await call(tool, args)
     events = [(tool, result)]
     if result.get('error'):
-        return 'Unable to retrieve matching options: '+str(result['error']), events
+        return 'Unable to retrieve matching options: '+str(result['error'])+'. Please check the restaurant name or choose another restaurant in your city. Your cart is unchanged.', events
     candidates = options(result, kind, quantity, float(profile['budget']))
     if not candidates:
         return f'No eligible catalogue options found for {quantity} serving(s) within your ₹{profile["budget"]:g} budget. Your cart is unchanged. Would you like a smaller quantity or another dish?', events

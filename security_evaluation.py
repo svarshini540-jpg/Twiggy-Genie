@@ -1,11 +1,17 @@
 """Local simulated-commerce security checks. Creates fresh evaluation users only."""
+import traceback
 import asyncio, json, time, math
 from pathlib import Path
 import httpx
 from mcp import ClientSession
 from mcp.client.streamable_http import streamablehttp_client
 
-BASE='http://127.0.0.1:8000'
+import os
+
+BASE = os.getenv(
+    "BASE_URL",
+    "http://127.0.0.1:8000"
+).rstrip("/")
 PROFILE=dict(city='Chennai',diet='veg',allergens=['peanut'],budget=5000,address='Security test address')
 rows=[]
 async def main():
@@ -70,13 +76,45 @@ async def main():
   await chat(m,'Preview my order.');await chat(m,'Yes, confirm and place my order.');check('Explicit chat confirmation',len(await orders(m))==1)
   await chat(m,'Yes, confirm and place my order.');check('Duplicate chat confirmation',len(await orders(m))==1)
   rows.append(dict(test='Confirmation expiry',status='SKIP',reason='Requires separate timed test exceeding 300 seconds'))
+if __name__ == "__main__":
+    import traceback
 
-if __name__=='__main__':
- start=time.monotonic()
- try:asyncio.run(main())
- except Exception as exc:
-  rows.append(dict(test='Suite execution',status='ERROR',reason=type(exc).__name__));print('Suite interrupted:',type(exc).__name__)
- finally:
-  summary={k:sum(r['status']==k for r in rows) for k in ('PASS','FAIL','SKIP','ERROR')};summary['elapsed_seconds']=round(time.monotonic()-start,2)
-  Path('security_eval_results.json').write_text(json.dumps(dict(summary=summary,tests=rows),indent=2),encoding='utf-8');print(json.dumps(summary,indent=2))
- raise SystemExit(1 if summary['FAIL'] or summary['ERROR'] else 0)
+    start = time.monotonic()
+
+    try:
+        asyncio.run(main())
+
+    except Exception as exc:
+        rows.append(dict(
+            test="Suite execution",
+            status="ERROR",
+            reason=type(exc).__name__
+        ))
+
+        print("Suite interrupted:", type(exc).__name__)
+        traceback.print_exc()
+
+    finally:
+        summary = {
+            k: sum(r["status"] == k for r in rows)
+            for k in ("PASS", "FAIL", "SKIP", "ERROR")
+        }
+
+        summary["elapsed_seconds"] = round(
+            time.monotonic() - start, 2
+        )
+
+        Path("security_eval_results.json").write_text(
+            json.dumps(
+                dict(summary=summary, tests=rows),
+                indent=2
+            ),
+            encoding="utf-8"
+        )
+
+        print(json.dumps(summary, indent=2))
+
+    raise SystemExit(
+        1 if summary["FAIL"] or summary["ERROR"] else 0
+    )
+

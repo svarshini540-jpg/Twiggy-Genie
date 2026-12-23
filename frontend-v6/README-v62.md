@@ -1,1 +1,0 @@
-v6.2: visual refresh, budget controls, verified preview modal, catalogue recommendation cards and session metrics. Illustrative emoji artwork, not restaurant photography. Requires local build and live testing.

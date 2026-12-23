@@ -60,6 +60,7 @@ def identity(req):
  if scheme.lower()!='bearer' or not token.strip():raise HTTPException(401,'Missing bearer credentials')
  return user(token.strip())
 from safety import allowed as safe, normalize
+from temporal import orderable, describe, availability
 def eta(d,p):
  r=restaurants[d['restaurant_id']]; lat=p.get('lat'); lon=p.get('lon'); lat,lon=CITIES.get(p['city'],(r['lat'],r['lon'])) if lat is None or lon is None else (lat,lon); dist=111*math.hypot(lat-r['lat'],(lon-r['lon'])*math.cos(math.radians(lat)));return d['prep_time']+math.ceil(dist*3)+5
 
@@ -72,7 +73,7 @@ def execute(name,args,uid,p):
    result=[]
    for r in R:
     if r['city'].lower()!=p['city'].lower() or not r['open'] or args.get('cuisine') and args['cuisine'].lower() not in r['cuisine'].lower() or r['rating']<(args.get('min_rating') or 0):continue
-    matches=[dict(d,eta=eta(d,p)) for d in D if d['restaurant_id']==r['id'] and safe(d,p) and not ({normalize(a) for a in d['allergens']} & {normalize(a) for a in (args.get('exclude_allergens') or [])}) and (not args.get('dish_query') or args['dish_query'].casefold() in d['name'].casefold()) and d['price']<=min(p['budget'],args.get('max_price') or p['budget']) and eta(d,p)<=(args.get('max_eta') or 999) and (not args.get('spice') or d['spice']=={'spicy':'hot','high':'hot','low':'mild'}.get(args['spice'],args['spice'])) and (not args.get('diet') or args['diet']=='nonveg' or args['diet']=='jain' and d['jain'] or args['diet'] in ('veg','vegetarian') and d['diet']=='veg' or args['diet']=='eggetarian' and d['diet']!='nonveg')]
+    matches=[dict(describe(d),eta=eta(d,p)) for d in D if d['restaurant_id']==r['id'] and safe(d,p) and orderable(d) and not ({normalize(a) for a in d['allergens']} & {normalize(a) for a in (args.get('exclude_allergens') or [])}) and (not args.get('dish_query') or args['dish_query'].casefold() in d['name'].casefold()) and d['price']<=min(p['budget'],args.get('max_price') or p['budget']) and eta(d,p)<=(args.get('max_eta') or 999) and (not args.get('spice') or d['spice']=={'spicy':'hot','high':'hot','low':'mild'}.get(args['spice'],args['spice'])) and (not args.get('diet') or args['diet']=='nonveg' or args['diet']=='jain' and d['jain'] or args['diet'] in ('veg','vegetarian') and d['diet']=='veg' or args['diet']=='eggetarian' and d['diet']!='nonveg')]
     if matches:result.append(dict(r,description='Restaurant catalogue',matches=matches[:8]))
    return {'restaurants':result[:20]}
   if name=='get_menu':
@@ -81,14 +82,14 @@ def execute(name,args,uid,p):
    if len(matches)!=1:return {'error':'Restaurant not found or ambiguous in your city'}
    r=matches[0]
    if not r['open']:return {'error':'Restaurant is closed'}
-   return {'restaurant_id':r['id'],'items':[dict(d,eta=eta(d,p)) for d in D if d['restaurant_id']==r['id'] and safe(d,p)]}
+   return {'restaurant_id':r['id'],'items':[dict(describe(d),eta=eta(d,p)) for d in D if d['restaurant_id']==r['id'] and safe(d,p)]}
   if name=='view_cart':return cart(c,uid,p)
   if name=='add_to_cart' and args.get('batch') is not None:
    from group_cart import validate_batch
    current=c.execute('SELECT profile FROM users WHERE id=?',(uid,)).fetchone()
    if not current or json.loads(current[0])!=p:return {'error':'Profile changed; request a fresh plan'}
    if cart(c,uid,p)['items']:return {'error':'Group selection requires an empty cart; existing cart unchanged'}
-   items,error=validate_batch(args['batch'],p,dishes,restaurants,safe)
+   items,error=validate_batch(args['batch'],p,dishes,restaurants,lambda d,p: safe(d,p) and orderable(d))
    if error:return {'error':error}
    c.executemany('INSERT INTO cart VALUES(?,?,?)',[(uid,i,q) for i,q in items])
    c.execute('DELETE FROM high_ack WHERE uid=?',(uid,));c.execute('DELETE FROM confirmations WHERE uid=?',(uid,));return cart(c,uid,p)
@@ -97,6 +98,7 @@ def execute(name,args,uid,p):
    if not d or not isinstance(q,int) or q<0 or q>99:return {'error':'Invalid dish or quantity'}
    r=restaurants[d['restaurant_id']]
    if q and (not safe(d,p) or not r['open'] or r['city'].lower()!=p['city'].lower()):return {'error':'Diet, allergen, location or availability restriction'}
+   if q and not orderable(d):return {'error':'Outside simulated serving hours: '+', '.join(availability(d)['serving_windows'])}
    old=cart(c,uid,p); prior=next((x['quantity'] for x in old['items'] if x['id']==d['id']),0)
    if q and any(x['restaurant_id']!=d['restaurant_id'] for x in old['items']):return {'error':'Cart must contain dishes from one restaurant'}
    if q and old['total']+(q-prior)*d['price']>p['budget']:return {'error':'Budget exceeded'}
@@ -106,6 +108,7 @@ def execute(name,args,uid,p):
   if name in ('preview_order','place_order'):
    s=cart(c,uid,p)
    if not s['items'] or s['total']>p['budget'] or any(not safe(x,p) or not restaurants[x['restaurant_id']]['open'] for x in s['items']):return {'error':'Cart fails checkout validation'}
+   if any(not orderable(x) for x in s['items']):return {'error':'A cart item is outside simulated serving hours. Review the menu.'}
    snap=json.dumps(s,sort_keys=True)
    if name=='preview_order':
     if s['total']>2000:
@@ -205,7 +208,7 @@ def health_check():
         return {
             "status": "healthy",
             "service": "Twiggy Genie",
-            "version": "7.6.3",
+            "version": "10.0.0",
             "database": "connected",
             "restaurants": len(restaurants),
             "dishes": len(dishes)
@@ -238,11 +241,83 @@ def update(p:Profile,req:Request):
  return p
 @app.post('/api/tools/{name}')
 def tool(name:str,args:dict,req:Request):return execute(name,args,*identity(req))
+@app.post('/api/catalogue')
+def catalogue(args:dict,req:Request):
+ _,p=identity(req)
+ query=str(args.get('dish_query','')).strip().casefold()[:120]
+ result=[]
+ for r in R:
+  if r['city'].casefold()!=p['city'].casefold():continue
+  matches=[]
+  for d in D:
+   if d['restaurant_id']!=r['id'] or not safe(d,p):continue
+   if query and not any(query in str(v).casefold() for v in (d['name'],r['name'],r['cuisine'])):continue
+   if d['price']>min(p['budget'],args.get('max_price') or p['budget']):continue
+   if eta(d,p)>(args.get('max_eta') or 999):continue
+   if args.get('diet')=='veg' and d['diet']!='veg':continue
+   matches.append(dict(describe(d),eta=eta(d,p)))
+  if matches or not query and not args:
+   result.append(dict(id=r['id'],name=r['name'],cuisine=r['cuisine'],rating=r['rating'],open=r['open'],matches=matches))
+ return {'restaurants':result}
+class TwinRequest(BaseModel):
+ budget:float=Field(gt=0,le=1000000,allow_inf_nan=False)
+ minutes:int=Field(ge=1,le=1440)
+ query:str=Field(default='',max_length=120)
+@app.post('/api/decision-twin')
+def decision_twin(args:TwinRequest,req:Request):
+ from decision_twin import simulate
+ uid,p=identity(req)
+ with db() as c: current=cart(c,uid,p)
+ return simulate(p,restaurants,D,eta,args.budget,args.minutes,args.query.strip(),current['total'])
+class GroupPerson(BaseModel):
+ name:str=Field(min_length=1,max_length=80)
+ diet:Literal['veg','jain','eggetarian','nonveg']='veg'
+ allergens:list[str]=Field(default_factory=list,max_length=30)
+ budget:float=Field(gt=0,le=1000000,allow_inf_nan=False)
+ preference:str=Field(default='',max_length=120)
+class GroupRequest(BaseModel):
+ people:list[GroupPerson]=Field(min_length=1,max_length=30)
+ budget:float=Field(gt=0,le=1000000,allow_inf_nan=False)
+ minutes:int=Field(ge=1,le=1440)
+@app.post('/api/group-twin')
+def group_twin(args:GroupRequest,req:Request):
+ from person_optimizer import allocate, diagnose
+ uid,p=identity(req)
+ with db() as c: current=cart(c,uid,p)
+ if current['items']:return {'plans':[],'error':'Group planning requires an empty cart'}
+ budget=min(args.budget,p['budget'])
+ result={'restaurants':[dict(r,matches=[dict(describe(d),eta=eta(d,p)) for d in D if d['restaurant_id']==r['id']]) for r in R if r['city'].casefold()==p['city'].casefold()]}
+ return {'plans':allocate(result,p,[x.model_dump() for x in args.people],budget,args.minutes),'diagnostics':diagnose(result,p,[x.model_dump() for x in args.people],budget,args.minutes),'budget':budget,'read_only':True,'notice':'One catalogue serving per person. Listed allergens only. No order or cart change. ETA and serving hours may be simulated.'}
+class GroupSelection(GroupRequest):
+ dish_ids:list[str]=Field(min_length=1,max_length=30)
+@app.post('/api/group-select')
+def group_select(args:GroupSelection,req:Request):
+ from group_selection import validate_selection
+ uid,p=identity(req)
+ with db() as c:
+  c.execute('BEGIN IMMEDIATE')
+  current=c.execute('SELECT profile FROM users WHERE id=?',(uid,)).fetchone()
+  if not current or json.loads(current[0])!=p:raise HTTPException(409,'Profile changed; regenerate plan')
+  if cart(c,uid,p)['items']:raise HTTPException(409,'Existing cart unchanged; empty it first')
+  try:items=validate_selection(args.dish_ids,[x.model_dump() for x in args.people],p,args.budget,args.minutes,dishes,restaurants,eta,orderable)
+  except ValueError as e:raise HTTPException(400,str(e))
+  c.executemany('INSERT INTO cart VALUES(?,?,?)',[(uid,i,q) for i,q in items])
+  c.execute('DELETE FROM high_ack WHERE uid=?',(uid,));c.execute('DELETE FROM confirmations WHERE uid=?',(uid,))
+  return cart(c,uid,p)
 @app.get('/api/orders')
 def orders(req:Request):
  uid,p=identity(req)
  with db() as c:ids=[r[0] for r in c.execute('SELECT id FROM orders WHERE uid=? ORDER BY created DESC',(uid,))]
- return [execute('track_order',{'order_id':i},uid,p) for i in ids]
+ result=[]
+ for i in ids:
+  order=execute('track_order',{'order_id':i},uid,p)
+  items=order.get('cart',{}).get('items',[])
+  if items:
+   r=restaurants.get(items[0].get('restaurant_id'))
+   if r and r['city'] in CITIES:
+    order['tracking']={'origin':[r['lat'],r['lon']],'destination':list(CITIES[r['city']]),'restaurant':r['name'],'city':r['city']}
+  result.append(order)
+ return result
 # Keep the MCP ASGI application intact, including its authentication stack.
 mcp_app = mcp.streamable_http_app()
 class MCPDispatch:
@@ -264,6 +339,7 @@ BASE_DIR = Path(__file__).resolve().parent
 
 frontend_candidates = [
     BASE_DIR / "frontend_dist",
+    BASE_DIR / "frontend-studio" / "dist",
     BASE_DIR / "frontend-v6" / "dist",
     BASE_DIR / "frontend",
 ]

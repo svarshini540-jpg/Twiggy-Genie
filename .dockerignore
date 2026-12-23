@@ -1,7 +1,9 @@
 .git
+.gitignore
 .env
 .env.*
-!.env.example
+*.pem
+*.key
 
 .venv
 venv
@@ -9,29 +11,28 @@ venv
 **/*.pyc
 .pytest_cache
 
-**/node_modules
-**/dist
-**/.vite
-
 *.db
 *.sqlite
 *.sqlite3
 *.db-wal
 *.db-shm
 
-backup*
-**/backup*
-**/src_backup*
-frontend_backup*
+**/node_modules
+**/dist
+**/.vite
+
+frontend
+frontend-v6
+frontend-3d-backup
+frontend_dist
 
 *.zip
 *.log
-*.pem
-*.key
-
 official_eval_results*.json
 semantic_eval_results*.json
 security_eval_results*.json
+pilot_*_results.json
+cloud_*_eval_results.json
 
 .vscode
 .idea

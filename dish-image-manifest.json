@@ -1,0 +1,190 @@
+[
+  {
+    "name": "Aloo Paratha",
+    "path": "frontend-v6/public/food/dishes/aloo-paratha.webp"
+  },
+  {
+    "name": "Bhel Puri",
+    "path": "frontend-v6/public/food/dishes/bhel-puri.webp"
+  },
+  {
+    "name": "Butter Chicken",
+    "path": "frontend-v6/public/food/dishes/butter-chicken.webp"
+  },
+  {
+    "name": "Chettinad Chicken",
+    "path": "frontend-v6/public/food/dishes/chettinad-chicken.webp"
+  },
+  {
+    "name": "Chicken Kathi Roll",
+    "path": "frontend-v6/public/food/dishes/chicken-kathi-roll.webp"
+  },
+  {
+    "name": "Chilli Paneer",
+    "path": "frontend-v6/public/food/dishes/chilli-paneer.webp"
+  },
+  {
+    "name": "Chocolate Brownie",
+    "path": "frontend-v6/public/food/dishes/chocolate-brownie.webp"
+  },
+  {
+    "name": "Chole Bhature",
+    "path": "frontend-v6/public/food/dishes/chole-bhature.webp"
+  },
+  {
+    "name": "Crab Masala",
+    "path": "frontend-v6/public/food/dishes/crab-masala.webp"
+  },
+  {
+    "name": "Dabeli",
+    "path": "frontend-v6/public/food/dishes/dabeli.webp"
+  },
+  {
+    "name": "Dal Makhani",
+    "path": "frontend-v6/public/food/dishes/dal-makhani.webp"
+  },
+  {
+    "name": "Egg Biryani",
+    "path": "frontend-v6/public/food/dishes/egg-biryani.webp"
+  },
+  {
+    "name": "Egg Fried Rice",
+    "path": "frontend-v6/public/food/dishes/egg-fried-rice.webp"
+  },
+  {
+    "name": "Fish Fry",
+    "path": "frontend-v6/public/food/dishes/fish-fry.webp"
+  },
+  {
+    "name": "Fruit Custard",
+    "path": "frontend-v6/public/food/dishes/fruit-custard.webp"
+  },
+  {
+    "name": "Grilled Chicken Bowl",
+    "path": "frontend-v6/public/food/dishes/grilled-chicken-bowl.webp"
+  },
+  {
+    "name": "Gulab Jamun",
+    "path": "frontend-v6/public/food/dishes/gulab-jamun.webp"
+  },
+  {
+    "name": "Hyderabadi Chicken Biryani",
+    "path": "frontend-v6/public/food/dishes/hyderabadi-chicken-biryani.webp"
+  },
+  {
+    "name": "Idli Sambar",
+    "path": "frontend-v6/public/food/dishes/idli-sambar.webp"
+  },
+  {
+    "name": "Jeera Rice",
+    "path": "frontend-v6/public/food/dishes/jeera-rice.webp"
+  },
+  {
+    "name": "Kadai Paneer",
+    "path": "frontend-v6/public/food/dishes/kadai-paneer.webp"
+  },
+  {
+    "name": "Kung Pao Chicken",
+    "path": "frontend-v6/public/food/dishes/kung-pao-chicken.webp"
+  },
+  {
+    "name": "Lemon Rice",
+    "path": "frontend-v6/public/food/dishes/lemon-rice.webp"
+  },
+  {
+    "name": "Masala Dosa",
+    "path": "frontend-v6/public/food/dishes/masala-dosa.webp"
+  },
+  {
+    "name": "Medu Vada",
+    "path": "frontend-v6/public/food/dishes/medu-vada.webp"
+  },
+  {
+    "name": "Millet Khichdi",
+    "path": "frontend-v6/public/food/dishes/millet-khichdi.webp"
+  },
+  {
+    "name": "Mutton Biryani",
+    "path": "frontend-v6/public/food/dishes/mutton-biryani.webp"
+  },
+  {
+    "name": "Mysore Masala Dosa",
+    "path": "frontend-v6/public/food/dishes/mysore-masala-dosa.webp"
+  },
+  {
+    "name": "Paneer Biryani",
+    "path": "frontend-v6/public/food/dishes/paneer-biryani.webp"
+  },
+  {
+    "name": "Paneer Butter Masala",
+    "path": "frontend-v6/public/food/dishes/paneer-butter-masala.webp"
+  },
+  {
+    "name": "Paneer Tikka Salad",
+    "path": "frontend-v6/public/food/dishes/paneer-tikka-salad.webp"
+  },
+  {
+    "name": "Pani Puri",
+    "path": "frontend-v6/public/food/dishes/pani-puri.webp"
+  },
+  {
+    "name": "Pav Bhaji",
+    "path": "frontend-v6/public/food/dishes/pav-bhaji.webp"
+  },
+  {
+    "name": "Peanut Chikki",
+    "path": "frontend-v6/public/food/dishes/peanut-chikki.webp"
+  },
+  {
+    "name": "Prawn Curry",
+    "path": "frontend-v6/public/food/dishes/prawn-curry.webp"
+  },
+  {
+    "name": "Quinoa Salad",
+    "path": "frontend-v6/public/food/dishes/quinoa-salad.webp"
+  },
+  {
+    "name": "Rasmalai",
+    "path": "frontend-v6/public/food/dishes/rasmalai.webp"
+  },
+  {
+    "name": "Rava Upma",
+    "path": "frontend-v6/public/food/dishes/rava-upma.webp"
+  },
+  {
+    "name": "Rogan Josh",
+    "path": "frontend-v6/public/food/dishes/rogan-josh.webp"
+  },
+  {
+    "name": "Schezwan Fried Rice",
+    "path": "frontend-v6/public/food/dishes/schezwan-fried-rice.webp"
+  },
+  {
+    "name": "Sprouts Chaat",
+    "path": "frontend-v6/public/food/dishes/sprouts-chaat.webp"
+  },
+  {
+    "name": "Vada Pav",
+    "path": "frontend-v6/public/food/dishes/vada-pav.webp"
+  },
+  {
+    "name": "Veg Dum Biryani",
+    "path": "frontend-v6/public/food/dishes/veg-dum-biryani.webp"
+  },
+  {
+    "name": "Veg Hakka Noodles",
+    "path": "frontend-v6/public/food/dishes/veg-hakka-noodles.webp"
+  },
+  {
+    "name": "Veg Manchurian",
+    "path": "frontend-v6/public/food/dishes/veg-manchurian.webp"
+  },
+  {
+    "name": "Veg Thali",
+    "path": "frontend-v6/public/food/dishes/veg-thali.webp"
+  },
+  {
+    "name": "Veg Thali (Coastal)",
+    "path": "frontend-v6/public/food/dishes/veg-thali-coastal.webp"
+  }
+]

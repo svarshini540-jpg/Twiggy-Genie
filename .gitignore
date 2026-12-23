@@ -54,3 +54,16 @@ pilot_*_results.json
 # Frontend source backups
 src_backup*/
 frontend_backup*/
+cloud_*_eval_results.json
+# Legacy frontend and local backups
+/frontend/
+/frontend-v6/
+/frontend-3d-backup/
+/frontend_dist/
+
+# Local release documentation
+README-v*.md
+README-v*.txt
+EDITORIAL-RELEASE.md
+PREMIUM-RELEASE.md
+

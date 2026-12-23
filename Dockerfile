@@ -3,10 +3,10 @@ FROM node:22-bookworm-slim AS frontend-build
 
 WORKDIR /frontend
 
-COPY frontend-v6/package*.json ./
+COPY frontend-studio/package*.json ./
 RUN npm ci
 
-COPY frontend-v6/ ./
+COPY frontend-studio/ ./
 RUN npm run build
 
 

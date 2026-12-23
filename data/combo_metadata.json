@@ -1,0 +1,453 @@
+{
+  "Aloo Paratha": [
+    {
+      "name": "Medu Vada",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": false
+    }
+  ],
+  "Bhel Puri": [
+    {
+      "name": "Quinoa Salad",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": true
+    }
+  ],
+  "Butter Chicken": [
+    {
+      "name": "Jeera Rice",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": true
+    }
+  ],
+  "Chettinad Chicken": [
+    {
+      "name": "Jeera Rice",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": true
+    }
+  ],
+  "Chicken Kathi Roll": [
+    {
+      "name": "Quinoa Salad",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": true
+    }
+  ],
+  "Chilli Paneer": [
+    {
+      "name": "Jeera Rice",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": true
+    }
+  ],
+  "Chocolate Brownie": [
+    {
+      "name": "Fruit Custard",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [
+        "milk"
+      ],
+      "jain": true
+    }
+  ],
+  "Chole Bhature": [
+    {
+      "name": "Quinoa Salad",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": true
+    }
+  ],
+  "Crab Masala": [
+    {
+      "name": "Jeera Rice",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": true
+    }
+  ],
+  "Dabeli": [
+    {
+      "name": "Quinoa Salad",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": true
+    }
+  ],
+  "Dal Makhani": [
+    {
+      "name": "Jeera Rice",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": true
+    }
+  ],
+  "Egg Biryani": [
+    {
+      "name": "Gulab Jamun",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [
+        "milk",
+        "wheat"
+      ],
+      "jain": true
+    }
+  ],
+  "Egg Fried Rice": [
+    {
+      "name": "Veg Manchurian",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [
+        "wheat",
+        "soy"
+      ],
+      "jain": false
+    }
+  ],
+  "Fish Fry": [
+    {
+      "name": "Jeera Rice",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": true
+    }
+  ],
+  "Fruit Custard": [
+    {
+      "name": "Quinoa Salad",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": true
+    }
+  ],
+  "Grilled Chicken Bowl": [
+    {
+      "name": "Jeera Rice",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": true
+    }
+  ],
+  "Gulab Jamun": [
+    {
+      "name": "Fruit Custard",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [
+        "milk"
+      ],
+      "jain": true
+    }
+  ],
+  "Hyderabadi Chicken Biryani": [
+    {
+      "name": "Gulab Jamun",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [
+        "milk",
+        "wheat"
+      ],
+      "jain": true
+    }
+  ],
+  "Idli Sambar": [
+    {
+      "name": "Medu Vada",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": false
+    }
+  ],
+  "Jeera Rice": [
+    {
+      "name": "Quinoa Salad",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": true
+    }
+  ],
+  "Kadai Paneer": [
+    {
+      "name": "Jeera Rice",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": true
+    }
+  ],
+  "Kung Pao Chicken": [
+    {
+      "name": "Veg Manchurian",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [
+        "wheat",
+        "soy"
+      ],
+      "jain": false
+    }
+  ],
+  "Lemon Rice": [
+    {
+      "name": "Quinoa Salad",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": true
+    }
+  ],
+  "Masala Dosa": [
+    {
+      "name": "Medu Vada",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": false
+    }
+  ],
+  "Medu Vada": [
+    {
+      "name": "Quinoa Salad",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": true
+    }
+  ],
+  "Millet Khichdi": [
+    {
+      "name": "Quinoa Salad",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": true
+    }
+  ],
+  "Mutton Biryani": [
+    {
+      "name": "Gulab Jamun",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [
+        "milk",
+        "wheat"
+      ],
+      "jain": true
+    }
+  ],
+  "Mysore Masala Dosa": [
+    {
+      "name": "Medu Vada",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": false
+    }
+  ],
+  "Paneer Biryani": [
+    {
+      "name": "Gulab Jamun",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [
+        "milk",
+        "wheat"
+      ],
+      "jain": true
+    }
+  ],
+  "Paneer Butter Masala": [
+    {
+      "name": "Jeera Rice",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": true
+    }
+  ],
+  "Paneer Tikka Salad": [
+    {
+      "name": "Jeera Rice",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": true
+    }
+  ],
+  "Pani Puri": [
+    {
+      "name": "Quinoa Salad",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": true
+    }
+  ],
+  "Pav Bhaji": [
+    {
+      "name": "Quinoa Salad",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": true
+    }
+  ],
+  "Peanut Chikki": [
+    {
+      "name": "Fruit Custard",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [
+        "milk"
+      ],
+      "jain": true
+    }
+  ],
+  "Prawn Curry": [
+    {
+      "name": "Jeera Rice",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": true
+    }
+  ],
+  "Quinoa Salad": [
+    {
+      "name": "Fruit Custard",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [
+        "milk"
+      ],
+      "jain": true
+    }
+  ],
+  "Rasmalai": [
+    {
+      "name": "Fruit Custard",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [
+        "milk"
+      ],
+      "jain": true
+    }
+  ],
+  "Rava Upma": [
+    {
+      "name": "Medu Vada",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": false
+    }
+  ],
+  "Rogan Josh": [
+    {
+      "name": "Jeera Rice",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": true
+    }
+  ],
+  "Schezwan Fried Rice": [
+    {
+      "name": "Veg Manchurian",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [
+        "wheat",
+        "soy"
+      ],
+      "jain": false
+    }
+  ],
+  "Sprouts Chaat": [
+    {
+      "name": "Quinoa Salad",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": true
+    }
+  ],
+  "Vada Pav": [
+    {
+      "name": "Quinoa Salad",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": true
+    }
+  ],
+  "Veg Dum Biryani": [
+    {
+      "name": "Gulab Jamun",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [
+        "milk",
+        "wheat"
+      ],
+      "jain": true
+    }
+  ],
+  "Veg Hakka Noodles": [
+    {
+      "name": "Veg Manchurian",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [
+        "wheat",
+        "soy"
+      ],
+      "jain": false
+    }
+  ],
+  "Veg Manchurian": [
+    {
+      "name": "Jeera Rice",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": true
+    }
+  ],
+  "Veg Thali (Coastal)": [
+    {
+      "name": "Jeera Rice",
+      "quantity": "1 portion",
+      "diet": "veg",
+      "allergens": [],
+      "jain": true
+    }
+  ]
+}

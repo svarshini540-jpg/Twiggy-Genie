@@ -1,0 +1,1418 @@
+{
+  "R001": {
+    "cue": "chaat",
+    "cuisine": "South Indian",
+    "names": [
+      "Chettinad Chicken",
+      "Idli Sambar",
+      "Lemon Rice",
+      "Masala Dosa",
+      "Medu Vada",
+      "Mysore Masala Dosa",
+      "Rava Upma"
+    ]
+  },
+  "R002": {
+    "cue": "",
+    "cuisine": "South Indian",
+    "names": [
+      "Chettinad Chicken",
+      "Idli Sambar",
+      "Lemon Rice",
+      "Masala Dosa",
+      "Medu Vada",
+      "Mysore Masala Dosa",
+      "Rava Upma"
+    ]
+  },
+  "R003": {
+    "cue": "",
+    "cuisine": "Chinese",
+    "names": [
+      "Chilli Paneer",
+      "Egg Fried Rice",
+      "Kung Pao Chicken",
+      "Schezwan Fried Rice",
+      "Veg Hakka Noodles",
+      "Veg Manchurian"
+    ]
+  },
+  "R004": {
+    "cue": "",
+    "cuisine": "Biryani",
+    "names": [
+      "Egg Biryani",
+      "Hyderabadi Chicken Biryani",
+      "Mutton Biryani",
+      "Paneer Biryani",
+      "Veg Dum Biryani"
+    ]
+  },
+  "R005": {
+    "cue": "",
+    "cuisine": "Street Food",
+    "names": [
+      "Bhel Puri",
+      "Chicken Kathi Roll",
+      "Dabeli",
+      "Pani Puri",
+      "Pav Bhaji",
+      "Vada Pav"
+    ]
+  },
+  "R006": {
+    "cue": "dessert",
+    "cuisine": "Healthy",
+    "names": [
+      "Grilled Chicken Bowl",
+      "Millet Khichdi",
+      "Paneer Tikka Salad",
+      "Quinoa Salad",
+      "Sprouts Chaat"
+    ]
+  },
+  "R007": {
+    "cue": "dosa",
+    "cuisine": "Desserts",
+    "names": [
+      "Chocolate Brownie",
+      "Fruit Custard",
+      "Gulab Jamun",
+      "Peanut Chikki",
+      "Rasmalai"
+    ]
+  },
+  "R008": {
+    "cue": "dosa",
+    "cuisine": "Street Food",
+    "names": [
+      "Bhel Puri",
+      "Chicken Kathi Roll",
+      "Dabeli",
+      "Pani Puri",
+      "Pav Bhaji",
+      "Vada Pav"
+    ]
+  },
+  "R009": {
+    "cue": "Chinese food",
+    "cuisine": "North Indian",
+    "names": [
+      "Aloo Paratha",
+      "Butter Chicken",
+      "Chole Bhature",
+      "Dal Makhani",
+      "Jeera Rice",
+      "Kadai Paneer",
+      "Paneer Butter Masala",
+      "Rogan Josh"
+    ]
+  },
+  "R010": {
+    "cue": "",
+    "cuisine": "South Indian",
+    "names": [
+      "Chettinad Chicken",
+      "Idli Sambar",
+      "Lemon Rice",
+      "Masala Dosa",
+      "Medu Vada",
+      "Mysore Masala Dosa",
+      "Rava Upma"
+    ]
+  },
+  "R011": {
+    "cue": "",
+    "cuisine": "Chinese",
+    "names": [
+      "Chilli Paneer",
+      "Egg Fried Rice",
+      "Kung Pao Chicken",
+      "Schezwan Fried Rice",
+      "Veg Hakka Noodles",
+      "Veg Manchurian"
+    ]
+  },
+  "R012": {
+    "cue": "",
+    "cuisine": "Biryani",
+    "names": [
+      "Egg Biryani",
+      "Hyderabadi Chicken Biryani",
+      "Mutton Biryani",
+      "Paneer Biryani",
+      "Veg Dum Biryani"
+    ]
+  },
+  "R013": {
+    "cue": "",
+    "cuisine": "Street Food",
+    "names": [
+      "Bhel Puri",
+      "Chicken Kathi Roll",
+      "Dabeli",
+      "Pani Puri",
+      "Pav Bhaji",
+      "Vada Pav"
+    ]
+  },
+  "R014": {
+    "cue": "",
+    "cuisine": "Healthy",
+    "names": [
+      "Grilled Chicken Bowl",
+      "Millet Khichdi",
+      "Paneer Tikka Salad",
+      "Quinoa Salad",
+      "Sprouts Chaat"
+    ]
+  },
+  "R015": {
+    "cue": "",
+    "cuisine": "Seafood",
+    "names": [
+      "Crab Masala",
+      "Fish Fry",
+      "Prawn Curry",
+      "Veg Thali (Coastal)"
+    ]
+  },
+  "R016": {
+    "cue": "",
+    "cuisine": "Seafood",
+    "names": [
+      "Crab Masala",
+      "Fish Fry",
+      "Prawn Curry",
+      "Veg Thali (Coastal)"
+    ]
+  },
+  "R017": {
+    "cue": "",
+    "cuisine": "North Indian",
+    "names": [
+      "Aloo Paratha",
+      "Butter Chicken",
+      "Chole Bhature",
+      "Dal Makhani",
+      "Jeera Rice",
+      "Kadai Paneer",
+      "Paneer Butter Masala",
+      "Rogan Josh"
+    ]
+  },
+  "R018": {
+    "cue": "",
+    "cuisine": "South Indian",
+    "names": [
+      "Chettinad Chicken",
+      "Idli Sambar",
+      "Lemon Rice",
+      "Masala Dosa",
+      "Medu Vada",
+      "Mysore Masala Dosa",
+      "Rava Upma"
+    ]
+  },
+  "R019": {
+    "cue": "",
+    "cuisine": "Chinese",
+    "names": [
+      "Chilli Paneer",
+      "Egg Fried Rice",
+      "Kung Pao Chicken",
+      "Schezwan Fried Rice",
+      "Veg Hakka Noodles",
+      "Veg Manchurian"
+    ]
+  },
+  "R020": {
+    "cue": "",
+    "cuisine": "Biryani",
+    "names": [
+      "Egg Biryani",
+      "Hyderabadi Chicken Biryani",
+      "Mutton Biryani",
+      "Paneer Biryani",
+      "Veg Dum Biryani"
+    ]
+  },
+  "R021": {
+    "cue": "dosa",
+    "cuisine": "Street Food",
+    "names": [
+      "Bhel Puri",
+      "Chicken Kathi Roll",
+      "Dabeli",
+      "Pani Puri",
+      "Pav Bhaji",
+      "Vada Pav"
+    ]
+  },
+  "R022": {
+    "cue": "",
+    "cuisine": "Seafood",
+    "names": [
+      "Crab Masala",
+      "Fish Fry",
+      "Prawn Curry",
+      "Veg Thali (Coastal)"
+    ]
+  },
+  "R023": {
+    "cue": "chaat",
+    "cuisine": "Desserts",
+    "names": [
+      "Chocolate Brownie",
+      "Fruit Custard",
+      "Gulab Jamun",
+      "Peanut Chikki",
+      "Rasmalai"
+    ]
+  },
+  "R024": {
+    "cue": "",
+    "cuisine": "Seafood",
+    "names": [
+      "Crab Masala",
+      "Fish Fry",
+      "Prawn Curry",
+      "Veg Thali (Coastal)"
+    ]
+  },
+  "R025": {
+    "cue": "dosa",
+    "cuisine": "North Indian",
+    "names": [
+      "Aloo Paratha",
+      "Butter Chicken",
+      "Chole Bhature",
+      "Dal Makhani",
+      "Jeera Rice",
+      "Kadai Paneer",
+      "Paneer Butter Masala",
+      "Rogan Josh"
+    ]
+  },
+  "R026": {
+    "cue": "",
+    "cuisine": "South Indian",
+    "names": [
+      "Chettinad Chicken",
+      "Idli Sambar",
+      "Lemon Rice",
+      "Masala Dosa",
+      "Medu Vada",
+      "Mysore Masala Dosa",
+      "Rava Upma"
+    ]
+  },
+  "R027": {
+    "cue": "dessert",
+    "cuisine": "Chinese",
+    "names": [
+      "Chilli Paneer",
+      "Egg Fried Rice",
+      "Kung Pao Chicken",
+      "Schezwan Fried Rice",
+      "Veg Hakka Noodles",
+      "Veg Manchurian"
+    ]
+  },
+  "R028": {
+    "cue": "",
+    "cuisine": "Biryani",
+    "names": [
+      "Egg Biryani",
+      "Hyderabadi Chicken Biryani",
+      "Mutton Biryani",
+      "Paneer Biryani",
+      "Veg Dum Biryani"
+    ]
+  },
+  "R029": {
+    "cue": "",
+    "cuisine": "South Indian",
+    "names": [
+      "Chettinad Chicken",
+      "Idli Sambar",
+      "Lemon Rice",
+      "Masala Dosa",
+      "Medu Vada",
+      "Mysore Masala Dosa",
+      "Rava Upma"
+    ]
+  },
+  "R030": {
+    "cue": "",
+    "cuisine": "Healthy",
+    "names": [
+      "Grilled Chicken Bowl",
+      "Millet Khichdi",
+      "Paneer Tikka Salad",
+      "Quinoa Salad",
+      "Sprouts Chaat"
+    ]
+  },
+  "R031": {
+    "cue": "biryani",
+    "cuisine": "Desserts",
+    "names": [
+      "Chocolate Brownie",
+      "Fruit Custard",
+      "Gulab Jamun",
+      "Peanut Chikki",
+      "Rasmalai"
+    ]
+  },
+  "R032": {
+    "cue": "dosa",
+    "cuisine": "Seafood",
+    "names": [
+      "Crab Masala",
+      "Fish Fry",
+      "Prawn Curry",
+      "Veg Thali (Coastal)"
+    ]
+  },
+  "R033": {
+    "cue": "",
+    "cuisine": "North Indian",
+    "names": [
+      "Aloo Paratha",
+      "Butter Chicken",
+      "Chole Bhature",
+      "Dal Makhani",
+      "Jeera Rice",
+      "Kadai Paneer",
+      "Paneer Butter Masala",
+      "Rogan Josh"
+    ]
+  },
+  "R034": {
+    "cue": "chaat",
+    "cuisine": "South Indian",
+    "names": [
+      "Chettinad Chicken",
+      "Idli Sambar",
+      "Lemon Rice",
+      "Masala Dosa",
+      "Medu Vada",
+      "Mysore Masala Dosa",
+      "Rava Upma"
+    ]
+  },
+  "R035": {
+    "cue": "dosa",
+    "cuisine": "Chinese",
+    "names": [
+      "Chilli Paneer",
+      "Egg Fried Rice",
+      "Kung Pao Chicken",
+      "Schezwan Fried Rice",
+      "Veg Hakka Noodles",
+      "Veg Manchurian"
+    ]
+  },
+  "R036": {
+    "cue": "dessert",
+    "cuisine": "Biryani",
+    "names": [
+      "Egg Biryani",
+      "Hyderabadi Chicken Biryani",
+      "Mutton Biryani",
+      "Paneer Biryani",
+      "Veg Dum Biryani"
+    ]
+  },
+  "R037": {
+    "cue": "",
+    "cuisine": "Street Food",
+    "names": [
+      "Bhel Puri",
+      "Chicken Kathi Roll",
+      "Dabeli",
+      "Pani Puri",
+      "Pav Bhaji",
+      "Vada Pav"
+    ]
+  },
+  "R038": {
+    "cue": "dosa",
+    "cuisine": "Healthy",
+    "names": [
+      "Grilled Chicken Bowl",
+      "Millet Khichdi",
+      "Paneer Tikka Salad",
+      "Quinoa Salad",
+      "Sprouts Chaat"
+    ]
+  },
+  "R039": {
+    "cue": "",
+    "cuisine": "Desserts",
+    "names": [
+      "Chocolate Brownie",
+      "Fruit Custard",
+      "Gulab Jamun",
+      "Peanut Chikki",
+      "Rasmalai"
+    ]
+  },
+  "R040": {
+    "cue": "dessert",
+    "cuisine": "Seafood",
+    "names": [
+      "Crab Masala",
+      "Fish Fry",
+      "Prawn Curry",
+      "Veg Thali (Coastal)"
+    ]
+  },
+  "R041": {
+    "cue": "dosa",
+    "cuisine": "North Indian",
+    "names": [
+      "Aloo Paratha",
+      "Butter Chicken",
+      "Chole Bhature",
+      "Dal Makhani",
+      "Jeera Rice",
+      "Kadai Paneer",
+      "Paneer Butter Masala",
+      "Rogan Josh"
+    ]
+  },
+  "R042": {
+    "cue": "biryani",
+    "cuisine": "South Indian",
+    "names": [
+      "Chettinad Chicken",
+      "Idli Sambar",
+      "Lemon Rice",
+      "Masala Dosa",
+      "Medu Vada",
+      "Mysore Masala Dosa",
+      "Rava Upma"
+    ]
+  },
+  "R043": {
+    "cue": "",
+    "cuisine": "North Indian",
+    "names": [
+      "Aloo Paratha",
+      "Butter Chicken",
+      "Chole Bhature",
+      "Dal Makhani",
+      "Jeera Rice",
+      "Kadai Paneer",
+      "Paneer Butter Masala",
+      "Rogan Josh"
+    ]
+  },
+  "R044": {
+    "cue": "chaat",
+    "cuisine": "Biryani",
+    "names": [
+      "Egg Biryani",
+      "Hyderabadi Chicken Biryani",
+      "Mutton Biryani",
+      "Paneer Biryani",
+      "Veg Dum Biryani"
+    ]
+  },
+  "R045": {
+    "cue": "",
+    "cuisine": "Street Food",
+    "names": [
+      "Bhel Puri",
+      "Chicken Kathi Roll",
+      "Dabeli",
+      "Pani Puri",
+      "Pav Bhaji",
+      "Vada Pav"
+    ]
+  },
+  "R046": {
+    "cue": "",
+    "cuisine": "Healthy",
+    "names": [
+      "Grilled Chicken Bowl",
+      "Millet Khichdi",
+      "Paneer Tikka Salad",
+      "Quinoa Salad",
+      "Sprouts Chaat"
+    ]
+  },
+  "R047": {
+    "cue": "seafood",
+    "cuisine": "Desserts",
+    "names": [
+      "Chocolate Brownie",
+      "Fruit Custard",
+      "Gulab Jamun",
+      "Peanut Chikki",
+      "Rasmalai"
+    ]
+  },
+  "R048": {
+    "cue": "chaat",
+    "cuisine": "Seafood",
+    "names": [
+      "Crab Masala",
+      "Fish Fry",
+      "Prawn Curry",
+      "Veg Thali (Coastal)"
+    ]
+  },
+  "R049": {
+    "cue": "chaat",
+    "cuisine": "North Indian",
+    "names": [
+      "Aloo Paratha",
+      "Butter Chicken",
+      "Chole Bhature",
+      "Dal Makhani",
+      "Jeera Rice",
+      "Kadai Paneer",
+      "Paneer Butter Masala",
+      "Rogan Josh"
+    ]
+  },
+  "R050": {
+    "cue": "",
+    "cuisine": "Street Food",
+    "names": [
+      "Bhel Puri",
+      "Chicken Kathi Roll",
+      "Dabeli",
+      "Pani Puri",
+      "Pav Bhaji",
+      "Vada Pav"
+    ]
+  },
+  "R051": {
+    "cue": "dosa",
+    "cuisine": "Chinese",
+    "names": [
+      "Chilli Paneer",
+      "Egg Fried Rice",
+      "Kung Pao Chicken",
+      "Schezwan Fried Rice",
+      "Veg Hakka Noodles",
+      "Veg Manchurian"
+    ]
+  },
+  "R052": {
+    "cue": "",
+    "cuisine": "Biryani",
+    "names": [
+      "Egg Biryani",
+      "Hyderabadi Chicken Biryani",
+      "Mutton Biryani",
+      "Paneer Biryani",
+      "Veg Dum Biryani"
+    ]
+  },
+  "R053": {
+    "cue": "dosa",
+    "cuisine": "Street Food",
+    "names": [
+      "Bhel Puri",
+      "Chicken Kathi Roll",
+      "Dabeli",
+      "Pani Puri",
+      "Pav Bhaji",
+      "Vada Pav"
+    ]
+  },
+  "R054": {
+    "cue": "",
+    "cuisine": "Healthy",
+    "names": [
+      "Grilled Chicken Bowl",
+      "Millet Khichdi",
+      "Paneer Tikka Salad",
+      "Quinoa Salad",
+      "Sprouts Chaat"
+    ]
+  },
+  "R055": {
+    "cue": "",
+    "cuisine": "Desserts",
+    "names": [
+      "Chocolate Brownie",
+      "Fruit Custard",
+      "Gulab Jamun",
+      "Peanut Chikki",
+      "Rasmalai"
+    ]
+  },
+  "R056": {
+    "cue": "",
+    "cuisine": "Seafood",
+    "names": [
+      "Crab Masala",
+      "Fish Fry",
+      "Prawn Curry",
+      "Veg Thali (Coastal)"
+    ]
+  },
+  "R057": {
+    "cue": "",
+    "cuisine": "Healthy",
+    "names": [
+      "Grilled Chicken Bowl",
+      "Millet Khichdi",
+      "Paneer Tikka Salad",
+      "Quinoa Salad",
+      "Sprouts Chaat"
+    ]
+  },
+  "R058": {
+    "cue": "",
+    "cuisine": "South Indian",
+    "names": [
+      "Chettinad Chicken",
+      "Idli Sambar",
+      "Lemon Rice",
+      "Masala Dosa",
+      "Medu Vada",
+      "Mysore Masala Dosa",
+      "Rava Upma"
+    ]
+  },
+  "R059": {
+    "cue": "",
+    "cuisine": "Chinese",
+    "names": [
+      "Chilli Paneer",
+      "Egg Fried Rice",
+      "Kung Pao Chicken",
+      "Schezwan Fried Rice",
+      "Veg Hakka Noodles",
+      "Veg Manchurian"
+    ]
+  },
+  "R060": {
+    "cue": "",
+    "cuisine": "Biryani",
+    "names": [
+      "Egg Biryani",
+      "Hyderabadi Chicken Biryani",
+      "Mutton Biryani",
+      "Paneer Biryani",
+      "Veg Dum Biryani"
+    ]
+  },
+  "R061": {
+    "cue": "",
+    "cuisine": "Street Food",
+    "names": [
+      "Bhel Puri",
+      "Chicken Kathi Roll",
+      "Dabeli",
+      "Pani Puri",
+      "Pav Bhaji",
+      "Vada Pav"
+    ]
+  },
+  "R062": {
+    "cue": "Chinese food",
+    "cuisine": "Healthy",
+    "names": [
+      "Grilled Chicken Bowl",
+      "Millet Khichdi",
+      "Paneer Tikka Salad",
+      "Quinoa Salad",
+      "Sprouts Chaat"
+    ]
+  },
+  "R063": {
+    "cue": "",
+    "cuisine": "Desserts",
+    "names": [
+      "Chocolate Brownie",
+      "Fruit Custard",
+      "Gulab Jamun",
+      "Peanut Chikki",
+      "Rasmalai"
+    ]
+  },
+  "R064": {
+    "cue": "",
+    "cuisine": "South Indian",
+    "names": [
+      "Chettinad Chicken",
+      "Idli Sambar",
+      "Lemon Rice",
+      "Masala Dosa",
+      "Medu Vada",
+      "Mysore Masala Dosa",
+      "Rava Upma"
+    ]
+  },
+  "R065": {
+    "cue": "",
+    "cuisine": "North Indian",
+    "names": [
+      "Aloo Paratha",
+      "Butter Chicken",
+      "Chole Bhature",
+      "Dal Makhani",
+      "Jeera Rice",
+      "Kadai Paneer",
+      "Paneer Butter Masala",
+      "Rogan Josh"
+    ]
+  },
+  "R066": {
+    "cue": "Chinese food",
+    "cuisine": "South Indian",
+    "names": [
+      "Chettinad Chicken",
+      "Idli Sambar",
+      "Lemon Rice",
+      "Masala Dosa",
+      "Medu Vada",
+      "Mysore Masala Dosa",
+      "Rava Upma"
+    ]
+  },
+  "R067": {
+    "cue": "",
+    "cuisine": "Chinese",
+    "names": [
+      "Chilli Paneer",
+      "Egg Fried Rice",
+      "Kung Pao Chicken",
+      "Schezwan Fried Rice",
+      "Veg Hakka Noodles",
+      "Veg Manchurian"
+    ]
+  },
+  "R068": {
+    "cue": "",
+    "cuisine": "Biryani",
+    "names": [
+      "Egg Biryani",
+      "Hyderabadi Chicken Biryani",
+      "Mutton Biryani",
+      "Paneer Biryani",
+      "Veg Dum Biryani"
+    ]
+  },
+  "R069": {
+    "cue": "Chinese food",
+    "cuisine": "Street Food",
+    "names": [
+      "Bhel Puri",
+      "Chicken Kathi Roll",
+      "Dabeli",
+      "Pani Puri",
+      "Pav Bhaji",
+      "Vada Pav"
+    ]
+  },
+  "R070": {
+    "cue": "biryani",
+    "cuisine": "Healthy",
+    "names": [
+      "Grilled Chicken Bowl",
+      "Millet Khichdi",
+      "Paneer Tikka Salad",
+      "Quinoa Salad",
+      "Sprouts Chaat"
+    ]
+  },
+  "R071": {
+    "cue": "",
+    "cuisine": "South Indian",
+    "names": [
+      "Chettinad Chicken",
+      "Idli Sambar",
+      "Lemon Rice",
+      "Masala Dosa",
+      "Medu Vada",
+      "Mysore Masala Dosa",
+      "Rava Upma"
+    ]
+  },
+  "R072": {
+    "cue": "biryani",
+    "cuisine": "Seafood",
+    "names": [
+      "Crab Masala",
+      "Fish Fry",
+      "Prawn Curry",
+      "Veg Thali (Coastal)"
+    ]
+  },
+  "R073": {
+    "cue": "",
+    "cuisine": "North Indian",
+    "names": [
+      "Aloo Paratha",
+      "Butter Chicken",
+      "Chole Bhature",
+      "Dal Makhani",
+      "Jeera Rice",
+      "Kadai Paneer",
+      "Paneer Butter Masala",
+      "Rogan Josh"
+    ]
+  },
+  "R074": {
+    "cue": "",
+    "cuisine": "South Indian",
+    "names": [
+      "Chettinad Chicken",
+      "Idli Sambar",
+      "Lemon Rice",
+      "Masala Dosa",
+      "Medu Vada",
+      "Mysore Masala Dosa",
+      "Rava Upma"
+    ]
+  },
+  "R075": {
+    "cue": "seafood",
+    "cuisine": "Chinese",
+    "names": [
+      "Chilli Paneer",
+      "Egg Fried Rice",
+      "Kung Pao Chicken",
+      "Schezwan Fried Rice",
+      "Veg Hakka Noodles",
+      "Veg Manchurian"
+    ]
+  },
+  "R076": {
+    "cue": "",
+    "cuisine": "Biryani",
+    "names": [
+      "Egg Biryani",
+      "Hyderabadi Chicken Biryani",
+      "Mutton Biryani",
+      "Paneer Biryani",
+      "Veg Dum Biryani"
+    ]
+  },
+  "R077": {
+    "cue": "",
+    "cuisine": "Street Food",
+    "names": [
+      "Bhel Puri",
+      "Chicken Kathi Roll",
+      "Dabeli",
+      "Pani Puri",
+      "Pav Bhaji",
+      "Vada Pav"
+    ]
+  },
+  "R078": {
+    "cue": "",
+    "cuisine": "North Indian",
+    "names": [
+      "Aloo Paratha",
+      "Butter Chicken",
+      "Chole Bhature",
+      "Dal Makhani",
+      "Jeera Rice",
+      "Kadai Paneer",
+      "Paneer Butter Masala",
+      "Rogan Josh"
+    ]
+  },
+  "R079": {
+    "cue": "",
+    "cuisine": "Desserts",
+    "names": [
+      "Chocolate Brownie",
+      "Fruit Custard",
+      "Gulab Jamun",
+      "Peanut Chikki",
+      "Rasmalai"
+    ]
+  },
+  "R080": {
+    "cue": "dessert",
+    "cuisine": "Seafood",
+    "names": [
+      "Crab Masala",
+      "Fish Fry",
+      "Prawn Curry",
+      "Veg Thali (Coastal)"
+    ]
+  },
+  "R081": {
+    "cue": "dessert",
+    "cuisine": "North Indian",
+    "names": [
+      "Aloo Paratha",
+      "Butter Chicken",
+      "Chole Bhature",
+      "Dal Makhani",
+      "Jeera Rice",
+      "Kadai Paneer",
+      "Paneer Butter Masala",
+      "Rogan Josh"
+    ]
+  },
+  "R082": {
+    "cue": "",
+    "cuisine": "South Indian",
+    "names": [
+      "Chettinad Chicken",
+      "Idli Sambar",
+      "Lemon Rice",
+      "Masala Dosa",
+      "Medu Vada",
+      "Mysore Masala Dosa",
+      "Rava Upma"
+    ]
+  },
+  "R083": {
+    "cue": "",
+    "cuisine": "Chinese",
+    "names": [
+      "Chilli Paneer",
+      "Egg Fried Rice",
+      "Kung Pao Chicken",
+      "Schezwan Fried Rice",
+      "Veg Hakka Noodles",
+      "Veg Manchurian"
+    ]
+  },
+  "R084": {
+    "cue": "",
+    "cuisine": "Biryani",
+    "names": [
+      "Egg Biryani",
+      "Hyderabadi Chicken Biryani",
+      "Mutton Biryani",
+      "Paneer Biryani",
+      "Veg Dum Biryani"
+    ]
+  },
+  "R085": {
+    "cue": "dessert",
+    "cuisine": "South Indian",
+    "names": [
+      "Chettinad Chicken",
+      "Idli Sambar",
+      "Lemon Rice",
+      "Masala Dosa",
+      "Medu Vada",
+      "Mysore Masala Dosa",
+      "Rava Upma"
+    ]
+  },
+  "R086": {
+    "cue": "",
+    "cuisine": "Healthy",
+    "names": [
+      "Grilled Chicken Bowl",
+      "Millet Khichdi",
+      "Paneer Tikka Salad",
+      "Quinoa Salad",
+      "Sprouts Chaat"
+    ]
+  },
+  "R087": {
+    "cue": "dosa",
+    "cuisine": "Desserts",
+    "names": [
+      "Chocolate Brownie",
+      "Fruit Custard",
+      "Gulab Jamun",
+      "Peanut Chikki",
+      "Rasmalai"
+    ]
+  },
+  "R088": {
+    "cue": "",
+    "cuisine": "Seafood",
+    "names": [
+      "Crab Masala",
+      "Fish Fry",
+      "Prawn Curry",
+      "Veg Thali (Coastal)"
+    ]
+  },
+  "R089": {
+    "cue": "",
+    "cuisine": "North Indian",
+    "names": [
+      "Aloo Paratha",
+      "Butter Chicken",
+      "Chole Bhature",
+      "Dal Makhani",
+      "Jeera Rice",
+      "Kadai Paneer",
+      "Paneer Butter Masala",
+      "Rogan Josh"
+    ]
+  },
+  "R090": {
+    "cue": "",
+    "cuisine": "South Indian",
+    "names": [
+      "Chettinad Chicken",
+      "Idli Sambar",
+      "Lemon Rice",
+      "Masala Dosa",
+      "Medu Vada",
+      "Mysore Masala Dosa",
+      "Rava Upma"
+    ]
+  },
+  "R091": {
+    "cue": "dessert",
+    "cuisine": "Chinese",
+    "names": [
+      "Chilli Paneer",
+      "Egg Fried Rice",
+      "Kung Pao Chicken",
+      "Schezwan Fried Rice",
+      "Veg Hakka Noodles",
+      "Veg Manchurian"
+    ]
+  },
+  "R092": {
+    "cue": "chaat",
+    "cuisine": "Chinese",
+    "names": [
+      "Chilli Paneer",
+      "Egg Fried Rice",
+      "Kung Pao Chicken",
+      "Schezwan Fried Rice",
+      "Veg Hakka Noodles",
+      "Veg Manchurian"
+    ]
+  },
+  "R093": {
+    "cue": "biryani",
+    "cuisine": "Street Food",
+    "names": [
+      "Bhel Puri",
+      "Chicken Kathi Roll",
+      "Dabeli",
+      "Pani Puri",
+      "Pav Bhaji",
+      "Vada Pav"
+    ]
+  },
+  "R094": {
+    "cue": "",
+    "cuisine": "Healthy",
+    "names": [
+      "Grilled Chicken Bowl",
+      "Millet Khichdi",
+      "Paneer Tikka Salad",
+      "Quinoa Salad",
+      "Sprouts Chaat"
+    ]
+  },
+  "R095": {
+    "cue": "",
+    "cuisine": "Desserts",
+    "names": [
+      "Chocolate Brownie",
+      "Fruit Custard",
+      "Gulab Jamun",
+      "Peanut Chikki",
+      "Rasmalai"
+    ]
+  },
+  "R096": {
+    "cue": "biryani",
+    "cuisine": "Seafood",
+    "names": [
+      "Crab Masala",
+      "Fish Fry",
+      "Prawn Curry",
+      "Veg Thali (Coastal)"
+    ]
+  },
+  "R097": {
+    "cue": "dosa",
+    "cuisine": "North Indian",
+    "names": [
+      "Aloo Paratha",
+      "Butter Chicken",
+      "Chole Bhature",
+      "Dal Makhani",
+      "Jeera Rice",
+      "Kadai Paneer",
+      "Paneer Butter Masala",
+      "Rogan Josh"
+    ]
+  },
+  "R098": {
+    "cue": "",
+    "cuisine": "South Indian",
+    "names": [
+      "Chettinad Chicken",
+      "Idli Sambar",
+      "Lemon Rice",
+      "Masala Dosa",
+      "Medu Vada",
+      "Mysore Masala Dosa",
+      "Rava Upma"
+    ]
+  },
+  "R099": {
+    "cue": "",
+    "cuisine": "Seafood",
+    "names": [
+      "Crab Masala",
+      "Fish Fry",
+      "Prawn Curry",
+      "Veg Thali (Coastal)"
+    ]
+  },
+  "R100": {
+    "cue": "",
+    "cuisine": "Biryani",
+    "names": [
+      "Egg Biryani",
+      "Hyderabadi Chicken Biryani",
+      "Mutton Biryani",
+      "Paneer Biryani",
+      "Veg Dum Biryani"
+    ]
+  },
+  "R101": {
+    "cue": "dosa",
+    "cuisine": "Street Food",
+    "names": [
+      "Bhel Puri",
+      "Chicken Kathi Roll",
+      "Dabeli",
+      "Pani Puri",
+      "Pav Bhaji",
+      "Vada Pav"
+    ]
+  },
+  "R102": {
+    "cue": "seafood",
+    "cuisine": "Healthy",
+    "names": [
+      "Grilled Chicken Bowl",
+      "Millet Khichdi",
+      "Paneer Tikka Salad",
+      "Quinoa Salad",
+      "Sprouts Chaat"
+    ]
+  },
+  "R103": {
+    "cue": "",
+    "cuisine": "Desserts",
+    "names": [
+      "Chocolate Brownie",
+      "Fruit Custard",
+      "Gulab Jamun",
+      "Peanut Chikki",
+      "Rasmalai"
+    ]
+  },
+  "R104": {
+    "cue": "chaat",
+    "cuisine": "Seafood",
+    "names": [
+      "Crab Masala",
+      "Fish Fry",
+      "Prawn Curry",
+      "Veg Thali (Coastal)"
+    ]
+  },
+  "R105": {
+    "cue": "",
+    "cuisine": "North Indian",
+    "names": [
+      "Aloo Paratha",
+      "Butter Chicken",
+      "Chole Bhature",
+      "Dal Makhani",
+      "Jeera Rice",
+      "Kadai Paneer",
+      "Paneer Butter Masala",
+      "Rogan Josh"
+    ]
+  },
+  "R106": {
+    "cue": "",
+    "cuisine": "Healthy",
+    "names": [
+      "Grilled Chicken Bowl",
+      "Millet Khichdi",
+      "Paneer Tikka Salad",
+      "Quinoa Salad",
+      "Sprouts Chaat"
+    ]
+  },
+  "R107": {
+    "cue": "",
+    "cuisine": "Chinese",
+    "names": [
+      "Chilli Paneer",
+      "Egg Fried Rice",
+      "Kung Pao Chicken",
+      "Schezwan Fried Rice",
+      "Veg Hakka Noodles",
+      "Veg Manchurian"
+    ]
+  },
+  "R108": {
+    "cue": "",
+    "cuisine": "Biryani",
+    "names": [
+      "Egg Biryani",
+      "Hyderabadi Chicken Biryani",
+      "Mutton Biryani",
+      "Paneer Biryani",
+      "Veg Dum Biryani"
+    ]
+  },
+  "R109": {
+    "cue": "",
+    "cuisine": "Street Food",
+    "names": [
+      "Bhel Puri",
+      "Chicken Kathi Roll",
+      "Dabeli",
+      "Pani Puri",
+      "Pav Bhaji",
+      "Vada Pav"
+    ]
+  },
+  "R110": {
+    "cue": "",
+    "cuisine": "Healthy",
+    "names": [
+      "Grilled Chicken Bowl",
+      "Millet Khichdi",
+      "Paneer Tikka Salad",
+      "Quinoa Salad",
+      "Sprouts Chaat"
+    ]
+  },
+  "R111": {
+    "cue": "",
+    "cuisine": "Desserts",
+    "names": [
+      "Chocolate Brownie",
+      "Fruit Custard",
+      "Gulab Jamun",
+      "Peanut Chikki",
+      "Rasmalai"
+    ]
+  },
+  "R112": {
+    "cue": "",
+    "cuisine": "Seafood",
+    "names": [
+      "Crab Masala",
+      "Fish Fry",
+      "Prawn Curry",
+      "Veg Thali (Coastal)"
+    ]
+  },
+  "R113": {
+    "cue": "seafood",
+    "cuisine": "North Indian",
+    "names": [
+      "Aloo Paratha",
+      "Butter Chicken",
+      "Chole Bhature",
+      "Dal Makhani",
+      "Jeera Rice",
+      "Kadai Paneer",
+      "Paneer Butter Masala",
+      "Rogan Josh"
+    ]
+  },
+  "R114": {
+    "cue": "seafood",
+    "cuisine": "South Indian",
+    "names": [
+      "Chettinad Chicken",
+      "Idli Sambar",
+      "Lemon Rice",
+      "Masala Dosa",
+      "Medu Vada",
+      "Mysore Masala Dosa",
+      "Rava Upma"
+    ]
+  },
+  "R115": {
+    "cue": "",
+    "cuisine": "Chinese",
+    "names": [
+      "Chilli Paneer",
+      "Egg Fried Rice",
+      "Kung Pao Chicken",
+      "Schezwan Fried Rice",
+      "Veg Hakka Noodles",
+      "Veg Manchurian"
+    ]
+  },
+  "R116": {
+    "cue": "",
+    "cuisine": "Biryani",
+    "names": [
+      "Egg Biryani",
+      "Hyderabadi Chicken Biryani",
+      "Mutton Biryani",
+      "Paneer Biryani",
+      "Veg Dum Biryani"
+    ]
+  },
+  "R117": {
+    "cue": "Chinese food",
+    "cuisine": "Street Food",
+    "names": [
+      "Bhel Puri",
+      "Chicken Kathi Roll",
+      "Dabeli",
+      "Pani Puri",
+      "Pav Bhaji",
+      "Vada Pav"
+    ]
+  },
+  "R118": {
+    "cue": "biryani",
+    "cuisine": "Healthy",
+    "names": [
+      "Grilled Chicken Bowl",
+      "Millet Khichdi",
+      "Paneer Tikka Salad",
+      "Quinoa Salad",
+      "Sprouts Chaat"
+    ]
+  },
+  "R119": {
+    "cue": "",
+    "cuisine": "Desserts",
+    "names": [
+      "Chocolate Brownie",
+      "Fruit Custard",
+      "Gulab Jamun",
+      "Peanut Chikki",
+      "Rasmalai"
+    ]
+  },
+  "R120": {
+    "cue": "",
+    "cuisine": "Chinese",
+    "names": [
+      "Chilli Paneer",
+      "Egg Fried Rice",
+      "Kung Pao Chicken",
+      "Schezwan Fried Rice",
+      "Veg Hakka Noodles",
+      "Veg Manchurian"
+    ]
+  }
+}

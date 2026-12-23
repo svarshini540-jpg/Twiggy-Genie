@@ -26,16 +26,20 @@ def render_cart(result):
     if not result.get('items'): return 'Your cart is empty. Which dish would you like?'
     return '\n'.join([f"{x['name']} × {x['quantity']} — ₹{x['price']*x['quantity']}" for x in result['items']]+[f"Total: ₹{result['total']}"])
 
-def render_search(result, message=""):
+def search_options(result, message=""):
     options=[(r,r['matches'][i]) for i in range(max((len(r.get('matches',[])) for r in result.get('restaurants',[])),default=0)) for r in result.get('restaurants',[]) if len(r.get('matches',[]))>i]
     if 'dinner' in message.lower():
         options=[(r,d) for r,d in options if not re.search(r'chikki|custard|jamun|rasmalai|halwa|ice cream|bhel puri|vada pav',d['name'],re.I)]
     if 'light jain lunch' in message.lower():
         options=[(r,d) for r,d in options if re.search(r'idli|khichdi|upma|salad|sprouts',d['name'],re.I)]
         options.sort(key=lambda rd:(rd[1]['eta'],rd[1]['price']))
+    return [dict(d,restaurant_name=r['name']) for r,d in options[:5]]
+
+def render_search(result, message=""):
+    options=search_options(result,message)
     if result.get('error'):return 'Search failed: '+str(result['error'])
     if not options:return 'No matching options found. Would you like another meal type? Your dietary and allergy restrictions remain unchanged.'
-    return '\n'.join([f"{d['name']} ({d['id']}) — {r['name']} — ₹{d['price']}, ETA {d['eta']} min" for r,d in options[:5]]+['Which dish would you like?'])
+    return '\n'.join([f"{d['name']} ({d['id']}) — {d['restaurant_name']} — ₹{d['price']}, ETA {d['eta']} min" for d in options]+['Which dish would you like?'])
 
 # Exact, conservative read-only discovery patterns; no implicit cart writes.
 def discovery(message):
