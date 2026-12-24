@@ -70,3 +70,87 @@ MCP tool signatures are discoverable through `tools/list`; consult FastAPI `/doc
 ## Safety boundaries and residual risks
 
 Account restrictions are deterministic; model text and catalogue descriptions are untrusted. Listed allergens do not establish real-world cross-contact safety. Temporary language constraints are not equivalent to a formal proof of enforcement for every possible prompt. The executed security suite covers authentication, ownership, replay, cart changes, budget, diet/allergens, high-value acknowledgement and selected injection scenarios; it is not a comprehensive penetration test. Confirmation expiry passed locally; the production suite skipped this timed test. SQLite persistence on the free cloud service is not guaranteed. Nutrition, food imagery, ETA, meal schedules and delivery stages are estimates or simulations. See COMPETITION-RELEASE.md for measured evidence.
+
+## Physical database model
+
+The SQLite runtime database contains six tables.
+
+```mermaid
+erDiagram
+    USERS ||--o{ CART : owns
+    USERS ||--o{ CONFIRMATIONS : requests
+    USERS ||--o{ ORDERS : places
+    USERS ||--o| AGENT_MEMORY : retains
+    USERS ||--o| HIGH_ACK : acknowledges
+
+    USERS {
+        TEXT id PK
+        TEXT email UK
+        TEXT password
+        TEXT profile
+        TEXT token UK
+    }
+
+    CART {
+        TEXT uid PK
+        TEXT dish PK
+        INTEGER qty
+    }
+
+    CONFIRMATIONS {
+        TEXT id PK
+        TEXT uid
+        TEXT snapshot
+        REAL expires
+        INTEGER used
+    }
+
+    ORDERS {
+        TEXT id PK
+        TEXT uid
+        TEXT snapshot
+        REAL created
+        INTEGER cancelled
+    }
+
+    AGENT_MEMORY {
+        TEXT uid PK
+        TEXT payload
+        TEXT profile
+        REAL updated
+    }
+
+    HIGH_ACK {
+        TEXT uid PK
+        TEXT snapshot
+        REAL expires
+    }
+```
+
+The cart uses a composite primary key (uid, dish).
+User relationships are logical application-level relationships;
+the current SQLite schema does not declare SQL foreign keys.
+
+Restaurant and dish catalogue records are supplied separately
+from the six runtime state tables.
+
+Confirmation snapshots, expiry timestamps and consumed-state
+flags support transaction validation and replay protection.
+
+## Architectural trade-offs
+
+| Decision | Benefit | Limitation |
+|---|---|---|
+| SQLite | Lightweight transactional storage | Limited horizontal scalability and ephemeral cloud storage |
+| Hybrid AI routing | Predictable common-intent execution | Rule coverage is finite |
+| Gemini fallback | Flexible language understanding | External latency, quotas and model uncertainty |
+| MCP | Standardized authenticated tool interface | Additional protocol overhead |
+| MILP optimization | Explicit mathematical constraints | Solver time limits and heuristic preference scores |
+| Pareto analysis | Transparent multi-objective alternatives | Depends on available catalogue evidence |
+| Deterministic safeguards | Reduced reliance on model compliance | Requires explicit policy maintenance |
+| Render deployment | Accessible containerized deployment | Cold starts and free-tier persistence limitations |
+
+Future production work includes PostgreSQL, database-level
+referential constraints, durable sessions, distributed locking,
+observability and persistent infrastructure.
+

@@ -121,3 +121,101 @@ Use the production base URL to repeat the cloud evaluation. Inspect the generate
 ## Deployment and limitations
 
 The multi-stage Dockerfile builds `frontend-studio` and serves its compiled assets through FastAPI. The Render deployment uses environment-managed secrets and SQLite. Free-tier storage may be ephemeral and idle services may cold-start. The supplied catalogue covers six cities; ETA is estimated from distance and preparation time, not live traffic or address geocoding. Food images, ingredient metadata, nutrition and order lifecycle are illustrative or simulated. Declared allergen filtering does not guarantee cross-contact safety. Meal-hour simulation is disabled in the reported benchmark. Group plans must be recalculated after ordinary cart edits. Dataset redistribution rights should be confirmed with the organizers; no blanket license is asserted here.
+
+## Evaluator access
+
+Live application:
+https://twiggy-genie-aywl.onrender.com
+
+Dedicated demonstration account:
+
+- Email: evaluator@twiggygenie.example
+- Password: TwiggyDemo2026!
+- City: Chennai
+- Dietary preference: Vegetarian
+- Declared allergen: Peanut
+- Maximum budget: INR 500
+
+These credentials are intended for public demonstration only.
+The account has no administrative privileges.
+Evaluators can also create a separate account through signup.
+
+Demo account availability depends on database persistence.
+Fresh evaluation identities are available through POST /api/eval/token.
+
+## Feature implementation status
+
+| Feature | Status |
+|---|---|
+| User registration and authentication | Implemented |
+| User profile and dietary preferences | Implemented |
+| Per-user data isolation | Implemented |
+| Official catalogue integration | Implemented |
+| Eight required MCP commerce tools | Implemented |
+| Streamable HTTP MCP transport | Implemented |
+| Natural language AI assistant | Implemented |
+| Streaming conversation | Implemented |
+| Contextual memory | Implemented, bounded |
+| Dietary and declared allergen filtering | Implemented |
+| Budget enforcement | Implemented |
+| Explicit order confirmation | Implemented |
+| High-value order acknowledgement | Implemented |
+| Confirmation expiry and replay protection | Implemented |
+| Prompt injection safeguards | Implemented, tested scenarios |
+| Food Decision Twin | Implemented |
+| Pareto multi-objective optimization | Implemented |
+| MILP group dining optimization | Implemented |
+| Individual guest constraints | Implemented |
+| Fairness-aware meal allocation | Implemented |
+| Catalogue-aware recovery | Implemented |
+| Smart Savings | Implemented |
+| Craving Recovery | Implemented, optional simulation |
+| Ingredient visualization | Illustrative |
+| Nutritional information | Estimated |
+| Delivery ETA | Estimated |
+| Order lifecycle and tracking | Simulated |
+| Evaluator Studio | Implemented |
+| Real payment gateway | Not implemented |
+| Real restaurant inventory integration | Planned |
+| Voice ordering | Not implemented |
+| Durable distributed infrastructure | Planned |
+
+## AI usage and development transparency
+
+### AI tools used
+
+- ChatGPT: AI-assisted software development.
+- Google Gemini: Runtime language understanding and
+  conversational fallback within the application.
+
+### Development assistance
+
+| Development area | AI assistance |
+|---|---|
+| Requirements analysis | Interpretation and implementation planning |
+| Architecture | Design suggestions and technical trade-off discussions |
+| Backend | Code generation, review and debugging assistance |
+| Frontend | React component generation and interface refinement |
+| MCP integration | Tool interface and authentication troubleshooting |
+| Decision Twin | Algorithm design and implementation assistance |
+| Group optimization | MILP formulation and implementation assistance |
+| Security | Guardrail design and test generation assistance |
+| Evaluation | Evaluation scripts and result interpretation |
+| Deployment | Docker, Git and Render troubleshooting |
+| Documentation | Technical writing and documentation assistance |
+
+### Developer involvement
+
+Development followed an iterative human-AI collaboration process.
+The developer selected the project direction, reviewed design
+alternatives, executed implementation steps, tested functionality,
+reported failures, reviewed outputs and managed version control
+and deployment.
+
+AI-generated suggestions and code were incorporated during
+development. The reported benchmark results are based on executed
+tests, not AI-generated performance estimates.
+
+AI assistance does not replace independent understanding,
+validation or responsibility for the submitted implementation.
+
