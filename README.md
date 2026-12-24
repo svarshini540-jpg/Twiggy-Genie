@@ -4,7 +4,7 @@
 
 An authenticated, constraint-aware food commerce platform built for India AI Open, Round 2 — AI Engineer (Build). Twiggy Genie combines conversational AI, deterministic transaction safeguards and mathematical decision optimization to help users discover, compare and order meals.
 
-[Live application](https://twiggy-genie-aywl.onrender.com) · [Source repository](https://github.com/svarshini540-jpg/Twiggy-Genie) · [Architecture](ARCHITECTURE.md) · [Evaluation evidence](COMPETITION-RELEASE.md) · [Release notes](RELEASE-v10.md)
+[Live application](https://twiggy-genie-aywl.onrender.com) · [Source repository](https://github.com/svarshini540-jpg/Twiggy-Genie) · [Architecture](ARCHITECTURE.md) · [Benchmarks](BENCHMARKS.md) · [Innovation](INNOVATION.md) · [Security](SECURITY.md) · [Release](COMPETITION-RELEASE.md)
 
 ## Why Twiggy Genie?
 
@@ -18,8 +18,8 @@ Twiggy Genie separates recommendation intelligence from commerce execution. It u
 |---|---|
 | Genie assistant | Hybrid deterministic routing and Gemini LLM fallback; streaming conversation and bounded contextual memory |
 | Food Decision Twin | Pareto comparison of price, estimated ETA and rating; read-only what-if analysis |
-| Group Dining | Mixed-integer linear programming (MILP) for individual guest assignments, shared budgets and preference trade-offs |
-| Search recovery | Constraint-aware diagnosis and alternative suggestions without silently relaxing account restrictions |
+| Group Dining | Mixed-integer linear programming (MILP) for individual guest assignments, shared budgets, preference trade-offs and diversity-aware balanced allocation |
+| Search recovery | Catalogue-aware geographic diagnosis, category-sensitive alternatives and similar restaurant suggestions without silently relaxing account restrictions |
 | Smart Savings | Catalogue-based comparisons of comparable dish names |
 | Craving Recovery | Optional simulated meal windows and future availability exploration |
 | Commerce experience | React storefront, catalogue, cart, order preview, simulated tracking and cancellation |
@@ -46,25 +46,24 @@ flowchart TD
 
 The diagram is conceptual; see [ARCHITECTURE.md](ARCHITECTURE.md) for boundaries and optimization details.
 
-## Measured performance — v10.0.0
+## Measured performance — v10.1.0
 
-Reported developer-run evaluations, 23 December 2026. The same 40 supplied intents were evaluated locally and against the deployed service.
+Developer-run evaluation, 24 December 2026; release commit `834bae9`.
 
 | Metric | Local | Render production |
 |---|---:|---:|
-| Cases executed | 40 | 40 |
+| Intent executions | 40 | 40 |
 | Execution failures | 0 | 0 |
 | Detected constraint violations | 0 | 0 |
 | Semantic pass / partial / fail | 34 / 6 / 0 | 34 / 6 / 0 |
-| Strict heuristic semantic pass rate | 85% | 85% |
-| Median latency | 617.5 ms | 967 ms |
-| Mean latency | 670.975 ms | 1067.15 ms |
+| Strict heuristic pass rate | 85% | 85% |
+| Median latency (ms) | 306.5 | 1038 |
+| Mean latency (ms) | 326.075 | 1105.225 |
 | Mean tool calls | 1.15 | 1.15 |
-| Security pass / fail / skip / error | 26 / 0 / 1 / 0 | 26 / 0 / 1 / 0 |
+| Security pass / fail / skip / error | 27 / 0 / 0 / 0 | 26 / 0 / 1 / 0 |
+| Security elapsed (s) | 313.14 | 47.45 |
 
-**104 local regression tests passed** in the final staged-source run (5.04 s). Production health reported version 10.0.0, connected database, 120 restaurants and 3,000 dishes. The production frontend was observed in a browser.
-
-Execution success is not semantic task success. The semantic score is a conservative internal heuristic, not an official competition score. API cost was not measured. Latency is workload-specific and does not guarantee cold-start performance. See [evaluation details](COMPETITION-RELEASE.md).
+111 local regression tests passed (2.90 s). Production health reported v10.1.0, 120 restaurants and 3,000 dishes. The local expiry test passed; production skipped that timed check. Execution success is not task success. The 85% semantic rate is an internal heuristic, not an official score. API cost is unmeasured. See [BENCHMARKS.md](BENCHMARKS.md) for evidence and limitations.
 
 ## Quick start (Windows PowerShell)
 
@@ -113,6 +112,7 @@ With the server running, in another PowerShell terminal:
 $env:BASE_URL="http://127.0.0.1:8000"
 python evaluations.py
 python semantic_evaluation.py
+$env:TEST_CONFIRMATION_EXPIRY="0"
 python security_evaluation.py
 ```
 

@@ -1,0 +1,18 @@
+{
+  "version": "10.1.0",
+  "commit": "834bae9",
+  "cases": 40,
+  "execution_failures": 0,
+  "constraint_violations": 0,
+  "median_latency_ms": 1038.0,
+  "average_latency_ms": 1105.225,
+  "average_tool_calls": 1.15,
+  "semantic": {
+    "PASS": 34,
+    "PARTIAL": 6,
+    "FAIL": 0,
+    "strict_pass_rate": 85.0,
+    "method": "Conservative heuristic audit; human review required"
+  },
+  "cost": "not measured"
+}

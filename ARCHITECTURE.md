@@ -1,4 +1,4 @@
-# Technical architecture — Twiggy Genie v10.0.0
+# Technical architecture — Twiggy Genie v10.1.0
 
 ## System boundaries
 
@@ -42,7 +42,11 @@ For eligible catalogue rows, minimize the vector `(price, ETA, 5 - rating)`. A r
 
 ## Personalized group optimization
 
-For each open restaurant, create binary assignment variables `x[i,d]` for eligible guest-dish pairs. Each guest receives one serving. Ineligible diet/allergen pairs are excluded; individual price and ETA limits are checked before optimization. The total price constraint is `sum(price[d] * x[i,d]) <= group_budget`, with prices represented in cents. Maximum ETA and minimum preference satisfaction are auxiliary variables. SciPy MILP solves economical, fastest and balanced objectives separately. Balanced mode combines preference, fairness, cost, ETA and rating. Preference matching is lexical and heuristic, not learned satisfaction. Solver time limits mean optimality across all possible plans is not guaranteed. Group selection is server-validated and atomically inserts a batch into an empty cart; it does not place an order. Subsequent ordinary cart edits do not retain guest assignments.
+For each open restaurant, create binary assignment variables `x[i,d]` for eligible guest-dish pairs. Each guest receives one serving. Ineligible diet/allergen pairs are excluded; individual price and ETA limits are checked before optimization. The total price constraint is `sum(price[d] * x[i,d]) <= group_budget`, with prices represented in cents. Maximum ETA and minimum preference satisfaction are auxiliary variables. SciPy MILP solves economical, fastest and balanced objectives separately. Balanced mode combines preference, fairness, cost, ETA and rating, with a diversity objective encouraging distinct dishes. Repeated dishes remain possible. Preference matching is lexical and heuristic, not learned satisfaction. Solver time limits mean optimality across all possible plans is not guaranteed. Group selection is server-validated and atomically inserts a batch into an empty cart; it does not place an order. Subsequent ordinary cart edits do not retain guest assignments.
+
+## Catalogue-aware recovery and independent audit
+
+Recovery distinguishes global catalogue matches from city-specific availability and checks hard dietary, allergen and budget restrictions. Category recognition and alternative relevance are name-based heuristics. Similar restaurant names are suggestions only; a fresh compatible menu must be retrieved before selection. Recovery does not mutate the cart. The independent `feasibility_audit.py` reads the CSV catalogue directly, without relying on agent search results. Its static matching rules and availability flags are not a complete live feasibility oracle.
 
 ## Interface reference
 
@@ -65,4 +69,4 @@ MCP tool signatures are discoverable through `tools/list`; consult FastAPI `/doc
 
 ## Safety boundaries and residual risks
 
-Account restrictions are deterministic; model text and catalogue descriptions are untrusted. Listed allergens do not establish real-world cross-contact safety. Temporary language constraints are not equivalent to a formal proof of enforcement for every possible prompt. The executed security suite covers authentication, ownership, replay, cart changes, budget, diet/allergens, high-value acknowledgement and selected injection scenarios; it is not a comprehensive penetration test. Confirmation expiry was not exercised in the reported timed suite. SQLite persistence on the free cloud service is not guaranteed. Nutrition, food imagery, ETA, meal schedules and delivery stages are estimates or simulations. See COMPETITION-RELEASE.md for measured evidence.
+Account restrictions are deterministic; model text and catalogue descriptions are untrusted. Listed allergens do not establish real-world cross-contact safety. Temporary language constraints are not equivalent to a formal proof of enforcement for every possible prompt. The executed security suite covers authentication, ownership, replay, cart changes, budget, diet/allergens, high-value acknowledgement and selected injection scenarios; it is not a comprehensive penetration test. Confirmation expiry passed locally; the production suite skipped this timed test. SQLite persistence on the free cloud service is not guaranteed. Nutrition, food imagery, ETA, meal schedules and delivery stages are estimates or simulations. See COMPETITION-RELEASE.md for measured evidence.
