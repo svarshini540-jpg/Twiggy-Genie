@@ -61,6 +61,7 @@ def identity(req):
  return user(token.strip())
 from safety import allowed as safe, normalize
 from temporal import orderable, describe, availability
+from catalogue_categories import is_dessert
 def eta(d,p):
  r=restaurants[d['restaurant_id']]; lat=p.get('lat'); lon=p.get('lon'); lat,lon=CITIES.get(p['city'],(r['lat'],r['lon'])) if lat is None or lon is None else (lat,lon); dist=111*math.hypot(lat-r['lat'],(lon-r['lon'])*math.cos(math.radians(lat)));return d['prep_time']+math.ceil(dist*3)+5
 
@@ -73,7 +74,7 @@ def execute(name,args,uid,p):
    result=[]
    for r in R:
     if r['city'].lower()!=p['city'].lower() or not r['open'] or args.get('cuisine') and args['cuisine'].lower() not in r['cuisine'].lower() or r['rating']<(args.get('min_rating') or 0):continue
-    matches=[dict(describe(d),eta=eta(d,p)) for d in D if d['restaurant_id']==r['id'] and safe(d,p) and orderable(d) and not ({normalize(a) for a in d['allergens']} & {normalize(a) for a in (args.get('exclude_allergens') or [])}) and (not args.get('dish_query') or args['dish_query'].casefold() in d['name'].casefold()) and d['price']<=min(p['budget'],args.get('max_price') or p['budget']) and eta(d,p)<=(args.get('max_eta') or 999) and (not args.get('spice') or d['spice']=={'spicy':'hot','high':'hot','low':'mild'}.get(args['spice'],args['spice'])) and (not args.get('diet') or args['diet']=='nonveg' or args['diet']=='jain' and d['jain'] or args['diet'] in ('veg','vegetarian') and d['diet']=='veg' or args['diet']=='eggetarian' and d['diet']!='nonveg')]
+    matches=[dict(describe(d),eta=eta(d,p)) for d in D if d['restaurant_id']==r['id'] and safe(d,p) and orderable(d) and (not args.get('category') or args['category']=='dessert' and is_dessert(d['name'])) and not ({normalize(a) for a in d['allergens']} & {normalize(a) for a in (args.get('exclude_allergens') or [])}) and (not args.get('dish_query') or args['dish_query'].casefold() in d['name'].casefold()) and d['price']<=min(p['budget'],args.get('max_price') or p['budget']) and eta(d,p)<=(args.get('max_eta') or 999) and (not args.get('spice') or d['spice']=={'spicy':'hot','high':'hot','low':'mild'}.get(args['spice'],args['spice'])) and (not args.get('diet') or args['diet']=='nonveg' or args['diet']=='jain' and d['jain'] or args['diet'] in ('veg','vegetarian') and d['diet']=='veg' or args['diet']=='eggetarian' and d['diet']!='nonveg')]
     if matches:result.append(dict(r,description='Restaurant catalogue',matches=matches[:8]))
    return {'restaurants':result[:20]}
   if name=='get_menu':
@@ -178,7 +179,7 @@ def run(name,args):
   token = token.strip()
  return execute(name,args,*user(token))
 @mcp.tool()
-def search_restaurants(cuisine:str|None=None,max_price:float|None=None,min_rating:float|None=None,max_eta:int|None=None,spice:str|None=None,diet:str|None=None,exclude_allergens:list[str]|None=None,dish_query:str|None=None)->dict:return run('search_restaurants',locals())
+def search_restaurants(cuisine:str|None=None,max_price:float|None=None,min_rating:float|None=None,max_eta:int|None=None,spice:str|None=None,diet:str|None=None,exclude_allergens:list[str]|None=None,dish_query:str|None=None,category:Literal['dessert']|None=None)->dict:return run('search_restaurants',locals())
 @mcp.tool()
 def get_menu(restaurant_id:str)->dict:return run('get_menu',locals())
 @mcp.tool()
@@ -208,7 +209,7 @@ def health_check():
         return {
             "status": "healthy",
             "service": "Twiggy Genie",
-            "version": "10.0.0",
+            "version": "10.1.0",
             "database": "connected",
             "restaurants": len(restaurants),
             "dishes": len(dishes)

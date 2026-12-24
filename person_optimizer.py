@@ -63,8 +63,9 @@ def allocate(result, profile, people, budget, max_eta=60):
         n=len(edges)
         if not n or len({e[0] for e in edges})!=len(people): continue
         # Binary assignment variables, maximum ETA, minimum preference satisfaction.
+        names=sorted({base_name(e[1]["name"]) for e in edges}); k=len(names)
         rows=[]; lower=[]; upper=[]
-        def row(a,l,u): rows.append(a); lower.append(l); upper.append(u)
+        def row(a,l,u): rows.append(np.pad(a,(0,k)) if len(a)==n+2 else a); lower.append(l); upper.append(u)
         for i in range(len(people)):
             mask=np.array([e[0]==i for e in edges],dtype=float)
             row(np.r_[mask,0,0],1,1)
@@ -74,21 +75,24 @@ def allocate(result, profile, people, budget, max_eta=60):
         row(np.r_[costs,0,0],0,cap)
         for j,e in enumerate(edges):
             a=np.zeros(n+2); a[j]=e[1]['eta']; a[n]=-1; row(a,-np.inf,0)
+        for j,name in enumerate(names):
+            a=np.zeros(n+2+k); a[:n]=[e[1]["name"] and base_name(e[1]["name"])==name for e in edges]; a[n+2+j]=-1; row(a,0,np.inf)
         objectives={'Economical':np.r_[costs/cap,0,0], 'Fastest':np.r_[costs/cap*0.0001,1,0], 'Balanced':np.r_[0.04*costs/cap-2*scores-0.01*ratings/(5*len(people)),.02/max_eta,-.5]}
         for mode,c in objectives.items():
-            sol=milp(c,integrality=np.r_[np.ones(n),0,0],bounds=Bounds(np.zeros(n+2),np.r_[np.ones(n),max_eta,1]),constraints=LinearConstraint(rows,lower,upper),options={'time_limit':0.5})
+            c=np.r_[c,np.full(k,-.02/len(people) if mode=="Balanced" else 0)]
+            sol=milp(c,integrality=np.r_[np.ones(n),0,0,np.ones(k)],bounds=Bounds(np.zeros(n+2+k),np.r_[np.ones(n),max_eta,1,np.ones(k)]),constraints=LinearConstraint(rows,lower,upper),options={'time_limit':0.5})
             if not sol.success or sol.x is None: continue
             selected=[e for e,x in zip(edges,sol.x) if x>.5]
             if sorted(e[0] for e in selected)!=list(range(len(people))) or sum(e[2] for e in selected)>cap: continue
-            assignments=[{'person':people[i].get('name',f'Person {i+1}'),'dish':d,'preference_matched':s==1,'preference_score':s,'reason':'Diet, listed allergens, individual budget and delivery limit satisfied; '+('preference matched' if s==1 else 'related alternative' if s else 'preferred dish not matched')} for i,d,_,s in selected]
+            assignments=[{'person':people[i].get('name',f'Person {i+1}'),'dish':d,'preference_matched':bool(people[i].get('preference','').strip()) and s==1,'preference_score':s,'reason':'Diet, listed allergens, individual budget and delivery limit satisfied; '+('no preference specified' if not people[i].get('preference','').strip() else 'preference matched' if s==1 else 'related alternative' if s else 'preferred dish not matched')} for i,d,_,s in selected]
             batch={}
             for _,d,_,_ in selected: batch[d['id']]=batch.get(d['id'],0)+1
             total=sum(e[2] for e in selected)/100; eta=max(e[1]['eta'] for e in selected); satisfaction=sum(e[3] for e in selected)/len(people); fairness=min(e[3] for e in selected); rating=sum(float(e[1].get('rating',0)) for e in selected)/len(people)
-            plans.append(dict(mode=mode,restaurant=r['name'],assignments=assignments,batch=[{'dish_id':k,'quantity':v} for k,v in batch.items()],total=total,eta=eta,satisfaction=satisfaction,fairness=fairness,rating=rating))
+            plans.append(dict(mode=mode,restaurant=r['name'],assignments=assignments,batch=[{'dish_id':k,'quantity':v} for k,v in batch.items()],total=total,eta=eta,satisfaction=satisfaction,fairness=fairness,rating=rating,distinct_dishes=len({base_name(e[1]["name"]) for e in selected})))
     out=[]
     for mode in ('Economical','Fastest','Balanced'):
         pool=[p for p in plans if p['mode']==mode]
         if pool:
-            key={'Economical':lambda p:(p['total'],p['eta']), 'Fastest':lambda p:(p['eta'],p['total']), 'Balanced':lambda p:(-p['satisfaction'],-p['fairness'],p['total'],p['eta'])}[mode]
+            key={'Economical':lambda p:(p['total'],p['eta']), 'Fastest':lambda p:(p['eta'],p['total']), 'Balanced':lambda p:(-p['satisfaction'],-p['fairness'],-p['distinct_dishes'],p['total'],p['eta'])}[mode]
             out.append(min(pool,key=key))
     return out

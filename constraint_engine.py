@@ -2,6 +2,7 @@
 import re
 import time
 from safety import normalize, allowed
+from catalogue_categories import is_dessert
 
 PATTERN = re.compile(r'(?:(?:find|recommend|show me|get me|order) )?(?:something |(?:a )?)(?:(spicy|mild) )?(?:(vegetarian|veg|jain|eggetarian) )?(food|meal|meals|options|dinner|lunch|something|biryani|paneer biryani|dessert)(.*)')
 ALLERGENS = r'peanuts?|groundnuts?|dairy|milk|eggs?|soy|gluten|wheat|shellfish|treenuts?|cashews?|almonds?'
@@ -20,7 +21,7 @@ def extract(message, profile):
     if spice: args['spice']='hot' if spice=='spicy' else 'mild'
     if diet: args['diet']='veg' if diet=='vegetarian' else diet
     if meal in ('biryani','paneer biryani'): args['dish_query']=meal
-    if meal=='dessert': args['cuisine']='Desserts'
+    if meal=='dessert': args['category']='dessert'
     excluded=[]; seen=set()
     while tail.strip(' ,'):
         tail=tail.lstrip(' ,')
@@ -47,6 +48,7 @@ def candidates(result,args,profile,message):
     for r in result.get('restaurants',[]):
         for d in r.get('matches',[]):
             if not allowed(d,p) or d['price']>args['max_price'] or d['eta']>args.get('max_eta',999): continue
+            if args.get('category')=='dessert' and not is_dessert(d['name']): continue
             if args.get('spice') and d.get('spice')!=args['spice']: continue
             if args.get('diet') and not allowed(d,dict(p,diet=args['diet'])): continue
             if args.get('dish_query') and args['dish_query'] not in d['name'].lower(): continue

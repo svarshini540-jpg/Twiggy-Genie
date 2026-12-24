@@ -33,10 +33,10 @@ async def chat(body:dict,req:Request):
  async def run_stream():
   action=intent(msg)
   def event(kind,data):return json.dumps({'type':kind,'data':data})+'\n'
-  def recovery(args):
+  def recovery(args,quantity=1):
    from app import restaurants,D,eta
    from recovery import diagnose
-   return diagnose(p,restaurants,D,eta,args,msg)
+   return diagnose(p,restaurants,D,eta,args,msg,quantity)
   notice=requested_period_notice(msg)
   if notice:
    state.pop('offer',None);state.pop('group_offer',None);state['pending']=None;state['high']=False
@@ -96,7 +96,7 @@ async def chat(body:dict,req:Request):
        yield event('recommendations',make_offer(items,state))
        reply+='\n'+'\n'.join(f"{d['name']} ({d['id']}) — {d['restaurant_name']} — ₹{d['price']}, ETA {d['eta']} min" for d in items)+'\nSelect a dish by its ID. Your cart is unchanged.'
       yield event('text',reply);return
-     planned=await route_order(msg,p,call,state)
+     planned=await route_order(msg,p,call,state,recovery)
      if planned is not None:
       reply,events=planned
       state['pending']=None;state['high']=False

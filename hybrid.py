@@ -49,7 +49,7 @@ def discovery(message):
         (r'a vegetarian dinner without dairy under (\d+)',lambda m:{'diet':'veg','exclude_allergens':['milk'],'max_price':int(m[1])}),
         (r'jain food, gluten free',lambda m:{'diet':'jain','exclude_allergens':['gluten']}),
         (r'chinese food, i am allergic to soy',lambda m:{'cuisine':'Chinese','exclude_allergens':['soy']}),
-        (r'a dessert under (\d+)',lambda m:{'cuisine':'Desserts','max_price':int(m[1])}),
+        (r'a dessert under (\d+)',lambda m:{'category':'dessert','max_price':int(m[1])}),
         (r'egg fried rice please',lambda m:{'dish_query':'egg fried rice'}),
     ]
     for pattern,build in patterns:
