@@ -21,8 +21,24 @@ os.makedirs(
     os.path.dirname(os.path.abspath(DB)),
     exist_ok=True
 )
+class ManagedConnection(sqlite3.Connection):
+    def __exit__(self, exc_type, exc_value, traceback):
+        try:
+            return super().__exit__(
+                exc_type, exc_value, traceback
+            )
+        finally:
+            self.close()
+
+
 def db():
- c=sqlite3.connect(DB,timeout=15); c.row_factory=sqlite3.Row; return c
+    c = sqlite3.connect(
+        DB,
+        timeout=15,
+        factory=ManagedConnection
+    )
+    c.row_factory = sqlite3.Row
+    return c
 
 def init():
  with db() as c:
@@ -196,8 +212,49 @@ def place_order(confirmation_id:str)->dict:return run('place_order',locals())
 def track_order(order_id:str)->dict:return run('track_order',locals())
 @mcp.tool()
 def cancel_order(order_id:str)->dict:return run('cancel_order',locals())
+def ensure_evaluator_account():
+    email = os.getenv("DEMO_EMAIL", "").strip().lower()
+    password = os.getenv("DEMO_PASSWORD", "")
+
+    if not email and not password:
+        return
+
+    if not email or len(password) < 8:
+        raise RuntimeError("Invalid evaluator account configuration")
+
+    with db() as c:
+        existing = c.execute(
+            "SELECT id FROM users WHERE email=?",
+            (email,)
+        ).fetchone()
+
+    if existing:
+        return
+
+    demo_profile = Profile(
+        diet="veg",
+        allergens=["peanut"],
+        city="Chennai",
+        budget=500,
+        address="Anna Nagar, Chennai"
+    )
+
+    try:
+        create(demo_profile, email, password)
+        print("Evaluator account initialized successfully")
+    except sqlite3.IntegrityError:
+        with db() as c:
+            existing = c.execute(
+                "SELECT id FROM users WHERE email=?",
+                (email,)
+            ).fetchone()
+        if not existing:
+            raise
+
+
 @asynccontextmanager
 async def lifespan(app):
+ ensure_evaluator_account()
  async with mcp.session_manager.run():yield
 app=FastAPI(lifespan=lifespan)
 @app.get("/health")
