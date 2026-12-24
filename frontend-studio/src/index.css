@@ -187,3 +187,85 @@ header.reference-header,.shell.premium-shell>nav{background:rgba(22,15,11,.84)!i
 @media(max-width:900px){.luxury-home-shell .market-cuisines{grid-template-columns:repeat(4,minmax(0,1fr))}.luxury-home-shell .ref-restaurants{grid-template-columns:repeat(2,minmax(0,1fr))!important}.luxury-home-shell .reference-hero{min-height:280px}}
 @media(max-width:760px){.luxury-home-shell.compact-nav>nav{overflow:auto!important}.luxury-home-shell.compact-nav .market-nav button>span{display:inline!important}.luxury-home-shell .nav-collapse{display:none}.luxury-home-shell .reference-hero{min-height:280px}.luxury-home-shell .luxury-hero-copy{width:65%;max-width:65%}.luxury-home-shell .luxury-food-stage{right:-8%;width:48%;opacity:.7}.luxury-home-shell .ref-restaurants{grid-template-columns:1fr!important}.luxury-concierge-toggle{right:15px;bottom:15px}.luxury-home-shell .luxury-concierge{right:15px;bottom:70px}}
 @media(prefers-reduced-motion:reduce){.luxury-plate{animation:none!important}.luxury-home-shell .ref-restaurants article{transition:none!important;transform:none!important}}
+/* FINAL V10 - GENIE RECOMMENDATION CARD FIX */
+
+.genie-workspace .studio-results .rec.rich-rec {
+    background: linear-gradient(
+        145deg, #302219, #1c1510
+    ) !important;
+    color: #fff4e5 !important;
+    border: 1px solid #705039 !important;
+    border-radius: 16px !important;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 24px rgba(0,0,0,.25);
+}
+
+.genie-workspace .studio-results .rec-image {
+    height: 190px;
+    overflow: hidden;
+    background: #211810 !important;
+}
+
+.genie-workspace .studio-results .rec-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.genie-workspace .studio-results .rec-copy {
+    background: transparent !important;
+    color: #fff4e5 !important;
+    padding: 16px !important;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+.genie-workspace .studio-results .rec-copy strong {
+    color: #fff4e5 !important;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.genie-workspace .studio-results .rec-copy small {
+    color: #d8c4af !important;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.genie-workspace .studio-results .rec-copy p,
+.genie-workspace .studio-results .rec-copy li {
+    color: #e8d8c7 !important;
+}
+
+.genie-workspace .studio-results .rec-copy span {
+    color: #ffbf80 !important;
+    font-weight: 600;
+}
+
+.genie-workspace .studio-results .rec-copy button {
+    margin-top: auto;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #c77b40;
+    border-radius: 10px;
+    background: linear-gradient(
+        110deg, #ac5021, #dc873c
+    ) !important;
+    color: #ffffff !important;
+}
+
+.genie-workspace .studio-results .rec-copy button:disabled {
+    background: #44362b !important;
+    color: #cbb9a7 !important;
+    border-color: #68513d !important;
+    opacity: 1 !important;
+    cursor: not-allowed;
+}
+
+.genie-workspace .studio-results .rec-copy button:not(:disabled):hover {
+    filter: brightness(1.12);
+}
