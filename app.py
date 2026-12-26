@@ -391,6 +391,18 @@ class MCPDispatch:
 app.add_middleware(MCPDispatch)
 from agent import router
 app.include_router(router)
+@app.middleware("http")
+async def html_cache_policy(request: Request, call_next):
+    response = await call_next(request)
+
+    content_type = response.headers.get("content-type", "").lower()
+
+    if content_type.startswith("text/html"):
+        response.headers["Cache-Control"] = "no-cache, must-revalidate"
+        response.headers["Pragma"] = "no-cache"
+        response.headers["Expires"] = "0"
+
+    return response
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
