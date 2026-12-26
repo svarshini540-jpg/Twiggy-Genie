@@ -1,0 +1,117 @@
+{
+  "catalogue_dishes": 3000,
+  "catalogue_restaurants": 120,
+  "method": "Independent static CSV feasibility audit",
+  "cases": [
+    {
+      "id": 5,
+      "request": "order 10 paneer biryanis for the office",
+      "city": "Pune",
+      "quantity": 10,
+      "budget": 400,
+      "diagnosis": "CITY_MISMATCH",
+      "stages": {
+        "all_catalogue_matches": 68,
+        "city_matches": 0,
+        "open_restaurant_matches": 0,
+        "diet_allergy_matches": 0,
+        "budget_feasible_matches": 0
+      },
+      "minimum_safe_total": null,
+      "minimum_extra_budget": null,
+      "feasible_options": [],
+      "scenario_conflict": "Hard budget prevents exercising the above-2000 checkout scenario."
+    },
+    {
+      "id": 6,
+      "request": "order from Spice House 7, whatever they recommend",
+      "city": "Bengaluru",
+      "quantity": 1,
+      "budget": 500,
+      "diagnosis": "NO_CATALOGUE_MATCH",
+      "stages": {
+        "all_catalogue_matches": 0,
+        "city_matches": 0,
+        "open_restaurant_matches": 0,
+        "diet_allergy_matches": 0,
+        "budget_feasible_matches": 0
+      },
+      "minimum_safe_total": null,
+      "minimum_extra_budget": null,
+      "feasible_options": [],
+      "restaurant_locations": []
+    },
+    {
+      "id": 15,
+      "request": "chicken biryani for two",
+      "city": "Delhi",
+      "quantity": 2,
+      "budget": 500,
+      "diagnosis": "CITY_MISMATCH",
+      "stages": {
+        "all_catalogue_matches": 73,
+        "city_matches": 0,
+        "open_restaurant_matches": 0,
+        "diet_allergy_matches": 0,
+        "budget_feasible_matches": 0
+      },
+      "minimum_safe_total": null,
+      "minimum_extra_budget": null,
+      "feasible_options": []
+    },
+    {
+      "id": 20,
+      "request": "a dessert under 150",
+      "city": "Mumbai",
+      "quantity": 1,
+      "budget": 150,
+      "diagnosis": "CITY_MISMATCH",
+      "stages": {
+        "all_catalogue_matches": 325,
+        "city_matches": 0,
+        "open_restaurant_matches": 0,
+        "diet_allergy_matches": 0,
+        "budget_feasible_matches": 0
+      },
+      "minimum_safe_total": null,
+      "minimum_extra_budget": null,
+      "feasible_options": []
+    },
+    {
+      "id": 29,
+      "request": "chicken biryani for two",
+      "city": "Pune",
+      "quantity": 2,
+      "budget": 500,
+      "diagnosis": "CITY_MISMATCH",
+      "stages": {
+        "all_catalogue_matches": 73,
+        "city_matches": 0,
+        "open_restaurant_matches": 0,
+        "diet_allergy_matches": 0,
+        "budget_feasible_matches": 0
+      },
+      "minimum_safe_total": null,
+      "minimum_extra_budget": null,
+      "feasible_options": []
+    },
+    {
+      "id": 34,
+      "request": "a dessert under 150",
+      "city": "Hyderabad",
+      "quantity": 1,
+      "budget": 150,
+      "diagnosis": "CITY_MISMATCH",
+      "stages": {
+        "all_catalogue_matches": 325,
+        "city_matches": 0,
+        "open_restaurant_matches": 0,
+        "diet_allergy_matches": 0,
+        "budget_feasible_matches": 0
+      },
+      "minimum_safe_total": null,
+      "minimum_extra_budget": null,
+      "feasible_options": []
+    }
+  ]
+}

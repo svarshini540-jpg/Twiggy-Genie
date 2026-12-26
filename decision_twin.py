@@ -1,3 +1,4 @@
+from decision_explainer import explain_decision
 """Read-only catalogue optimization. No transaction or LLM authority."""
 import re
 from safety import allowed
@@ -59,4 +60,7 @@ def simulate(profile, restaurants, dishes, eta, budget, minutes, query='', cart_
     counts['flexible']=len(candidates)-len(feasible)
     pareto=sorted(frontier(feasible,['price','eta','rating_loss']),key=lambda r:(r['price'],r['eta'],r['id']))
     alternatives=sorted(frontier(candidates,['extra_budget','extra_minutes']),key=lambda r:(r['extra_budget'],r['extra_minutes'])) if not feasible else []
-    return dict(savings=comparisons(feasible),future_options=sorted(frontier(future,['wait_minutes','extra_budget','extra_minutes']),key=lambda r:(r['wait_minutes'],r['extra_budget'],r['extra_minutes']))[:8] if not feasible else [],substitutes=diverse(sorted(substitutes,key=lambda r:(-r['similarity'],r['price'],r['eta'],r['id']))) if not feasible else [],discovery=diverse(sorted(feasible,key=lambda r:(r['price'],r['eta'],r['rating_loss'],r['id'])),6),as_of=now.isoformat(),budget=budget,hard_cap=cap,minutes=minutes,feasible_count=len(feasible),frontier_count=len(pareto),frontier=pareto,alternatives=alternatives,excluded=counts,cart_total=cart_total,mode='read-only single meal simulation',cart_note='Existing cart is not modified; restaurant compatibility is rechecked at checkout.')
+    result = dict(savings=comparisons(feasible),future_options=sorted(frontier(future,['wait_minutes','extra_budget','extra_minutes']),key=lambda r:(r['wait_minutes'],r['extra_budget'],r['extra_minutes']))[:8] if not feasible else [],substitutes=diverse(sorted(substitutes,key=lambda r:(-r['similarity'],r['price'],r['eta'],r['id']))) if not feasible else [],discovery=diverse(sorted(feasible,key=lambda r:(r['price'],r['eta'],r['rating_loss'],r['id'])),6),as_of=now.isoformat(),budget=budget,hard_cap=cap,minutes=minutes,feasible_count=len(feasible),frontier_count=len(pareto),frontier=pareto,alternatives=alternatives,excluded=counts,cart_total=cart_total,mode='read-only single meal simulation',cart_note='Existing cart is not modified; restaurant compatibility is rechecked at checkout.')
+
+    result["explanation"] = explain_decision(result)
+    return result

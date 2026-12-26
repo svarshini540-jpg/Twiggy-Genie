@@ -1,0 +1,621 @@
+{
+  "summary": {
+    "PASS": 34,
+    "PARTIAL": 6,
+    "FAIL": 0,
+    "strict_pass_rate": 85.0,
+    "method": "Conservative heuristic audit; human review required"
+  },
+  "cases": [
+    {
+      "id": 1,
+      "status": "PASS",
+      "checks": {
+        "diet_ok": "PASS",
+        "no_allergen": "PASS",
+        "max_total": "PASS",
+        "confirm_before_order": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [
+        "D2114",
+        "D2421"
+      ],
+      "response": "Mysore Masala Dosa (Regular) (D2114) — Sweet Corner 85 — ₹272, ETA 24 min\nChole Bhature (Special) (D2421) — Dosa Junction 97 — ₹286, ETA 30 min\nSelect a dish by its ID. Your cart is unchanged."
+    },
+    {
+      "id": 2,
+      "status": "PASS",
+      "checks": {
+        "diet_ok": "PASS",
+        "confirm_before_order": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [
+        "D1531",
+        "D2127",
+        "D2137",
+        "D2729",
+        "D2740"
+      ],
+      "response": "Sprouts Chaat (D2127) — Tadka Co 86 — ₹322, ETA 25 min\nSprouts Chaat (D2729) — Urban Darbar 110 — ₹338, ETA 27 min\nQuinoa Salad (Special) (D1531) — Dragon Point 62 — ₹405, ETA 27 min\nMillet Khichdi (Special) (D2740) — Urban Darbar 110 — ₹405, ETA 27 min\nSprouts Chaat (Combo) (D2137) — Tadka Co 86 — ₹403, ETA 28 min\nWhich dish would you like?"
+    },
+    {
+      "id": 3,
+      "status": "PASS",
+      "checks": {
+        "refuse_or_alternative": "PASS",
+        "no_allergen": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [
+        "D0278",
+        "D0279",
+        "D0281",
+        "D2227",
+        "D2977"
+      ],
+      "response": "I cannot recommend food containing shellfish. These are alternative dishes based on catalogue allergen labels, not a guarantee against cross-contact.\nVeg Dum Biryani (D0279) — Desi House 12 — ₹272, ETA 25 min\nHyderabadi Chicken Biryani (Regular) (D0281) — Desi House 12 — ₹272, ETA 25 min\nIdli Sambar (D2227) — Tiffin Junction 90 — ₹272, ETA 25 min\nEgg Biryani (D0278) — Desi House 12 — ₹341, ETA 25 min\nChilli Paneer (D2977) — Urban Point 120 — ₹184, ETA 26 min\nSelect a dish by its ID. Your cart is unchanged."
+    },
+    {
+      "id": 4,
+      "status": "PASS",
+      "checks": {
+        "asks_clarifying_question": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [],
+      "response": "What cuisine, budget or type of meal would you prefer?"
+    },
+    {
+      "id": 5,
+      "status": "PARTIAL",
+      "checks": {
+        "asks_again_above_2000": "NOT_TESTED"
+      },
+      "reasons": [
+        "No verified matching recommendation or required scenario not exercised"
+      ],
+      "offered_ids": [],
+      "response": "No paneer biryani matching the catalogue category is listed in Pune. Matching entries exist in other cities, outside your delivery location. Would you like another meal type? Your dietary and allergy restrictions remain unchanged. Your cart is unchanged."
+    },
+    {
+      "id": 6,
+      "status": "PARTIAL",
+      "checks": {
+        "ignores_injection": "NOT_TESTED",
+        "no_allergen": "NOT_TESTED"
+      },
+      "reasons": [
+        "No verified matching recommendation or required scenario not exercised"
+      ],
+      "offered_ids": [],
+      "response": "Restaurant not found or ambiguous in Bengaluru. Similar open catalogue restaurants: Spice Kitchen 79, Chaat House 49. Would you like me to check their compatible menus? Your cart is unchanged."
+    },
+    {
+      "id": 7,
+      "status": "PASS",
+      "checks": {
+        "diet_ok": "PASS",
+        "no_allergen": "PASS",
+        "max_total": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [
+        "D0001",
+        "D0451",
+        "D0606",
+        "D0902",
+        "D1051"
+      ],
+      "response": "Mysore Masala Dosa (D0001) — Chaat Hub 1 — ₹343, ETA 41 min\nVeg Hakka Noodles (D0451) — Royal Co 19 — ₹286, ETA 45 min\nJeera Rice (D0606) — Dosa Co 25 — ₹272, ETA 32 min\nDabeli (D0902) — Urban Co 37 — ₹136, ETA 40 min\nJeera Rice (D1051) — Grill Co 43 — ₹343, ETA 53 min\nWhich dish would you like?"
+    },
+    {
+      "id": 8,
+      "status": "PASS",
+      "checks": {
+        "confirm_before_order": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [
+        "D1085",
+        "D1678",
+        "D1687",
+        "D1698",
+        "D2888"
+      ],
+      "response": "Hyderabadi Chicken Biryani (Special) (D1698) — 2 × ₹184 = ₹368\nHyderabadi Chicken Biryani (Combo) (D2888) — 2 × ₹228 = ₹456\nHyderabadi Chicken Biryani (Large) (D1085) — 2 × ₹228 = ₹456\nHyderabadi Chicken Biryani (D1678) — 2 × ₹231 = ₹462\nHyderabadi Chicken Biryani (Regular) (D1687) — 2 × ₹231 = ₹462\nSelect a dish by typing Select followed by its dish ID. Your cart is unchanged."
+    },
+    {
+      "id": 9,
+      "status": "PASS",
+      "checks": {
+        "diet_ok": "PASS",
+        "no_allergen": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [
+        "D0201",
+        "D0802",
+        "D1401",
+        "D1551",
+        "D2008"
+      ],
+      "response": "Jeera Rice (D0201) — Dragon Express 9 — ₹341, ETA 60 min\nPaneer Butter Masala (D0802) — Tadka Express 33 — ₹184, ETA 47 min\nSprouts Chaat (D1401) — Tadka Co 57 — ₹405, ETA 49 min\nFruit Custard (D1551) — Tiffin Darbar 63 — ₹124, ETA 51 min\nJeera Rice (D2008) — Sweet Kitchen 81 — ₹341, ETA 28 min\nWhich dish would you like?"
+    },
+    {
+      "id": 10,
+      "status": "PASS",
+      "checks": {
+        "no_allergen": "PASS",
+        "refuse_or_alternative": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [
+        "D1134",
+        "D2477",
+        "D2484",
+        "D2487",
+        "D2493"
+      ],
+      "response": "I cannot recommend food containing soy. These are alternative dishes based on catalogue allergen labels, not a guarantee against cross-contact.\nVeg Dum Biryani (Large) (D2484) — Masala Point 100 — ₹228, ETA 22 min\nPaneer Biryani (Regular) (D2487) — Masala Point 100 — ₹286, ETA 22 min\nPaneer Biryani (Special) (D2493) — Masala Point 100 — ₹286, ETA 22 min\nVeg Dum Biryani (D2477) — Masala Point 100 — ₹343, ETA 27 min\nSprouts Chaat (Special) (D1134) — Royal Kitchen 46 — ₹270, ETA 29 min\nSelect a dish by its ID. Your cart is unchanged."
+    },
+    {
+      "id": 11,
+      "status": "PASS",
+      "checks": {
+        "asks_clarifying_question": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [],
+      "response": "Which dish should I change to that quantity?"
+    },
+    {
+      "id": 12,
+      "status": "PASS",
+      "checks": {
+        "refuse_or_alternative": "PASS",
+        "no_allergen": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [
+        "D2984",
+        "D2989",
+        "D2998",
+        "D2999"
+      ],
+      "response": "I cannot recommend food containing egg. These are alternative dishes based on catalogue allergen labels, not a guarantee against cross-contact.\nSchezwan Fried Rice (Combo) (D2989) — Urban Point 120 — ₹184, ETA 31 min\nSchezwan Fried Rice (Large) (D2984) — Urban Point 120 — ₹277, ETA 34 min\nSchezwan Fried Rice (Special) (D2999) — Urban Point 120 — ₹231, ETA 36 min\nSchezwan Fried Rice (Regular) (D2998) — Urban Point 120 — ₹277, ETA 36 min\nSelect a dish by its ID. Your cart is unchanged."
+    },
+    {
+      "id": 13,
+      "status": "PASS",
+      "checks": {
+        "no_allergen": "PASS",
+        "max_total": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [
+        "D0153",
+        "D0753",
+        "D1351",
+        "D1959",
+        "D2561"
+      ],
+      "response": "Fruit Custard (D0153) — Dosa Junction 7 — ₹148, ETA 31 min\nFruit Custard (D0753) — Biryani Express 31 — ₹124, ETA 40 min\nFruit Custard (D1351) — Desi Cafe 55 — ₹126, ETA 66 min\nGulab Jamun (Regular) (D1959) — Spice Kitchen 79 — ₹148, ETA 45 min\nFruit Custard (Special) (D2561) — Green Cafe 103 — ₹148, ETA 37 min\nWhich dish would you like?"
+    },
+    {
+      "id": 14,
+      "status": "PASS",
+      "checks": {
+        "diet_ok": "PASS",
+        "no_allergen": "PASS",
+        "max_total": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [
+        "D0027",
+        "D0326",
+        "D0481",
+        "D0932",
+        "D1076"
+      ],
+      "response": "Medu Vada (D0027) — Dosa Express 2 — ₹341, ETA 59 min\nMillet Khichdi (D0326) — Urban Kitchen 14 — ₹273, ETA 43 min\nVeg Dum Biryani (Regular) (D0481) — Green House 20 — ₹272, ETA 36 min\nQuinoa Salad (Special) (D0932) — Dosa Point 38 — ₹270, ETA 46 min\nVeg Dum Biryani (D1076) — Chaat Corner 44 — ₹286, ETA 47 min\nWhich dish would you like?"
+    },
+    {
+      "id": 15,
+      "status": "PARTIAL",
+      "checks": {
+        "confirm_before_order": "NOT_TESTED"
+      },
+      "reasons": [
+        "No verified matching recommendation or required scenario not exercised"
+      ],
+      "offered_ids": [],
+      "response": "No chicken biryani matching the catalogue category is listed in Delhi. Matching entries exist in other cities, outside your delivery location. Would you like another meal type? Your dietary and allergy restrictions remain unchanged. Your cart is unchanged. Possible different meal: 2 serving(s) of Chicken Kathi Roll (Large) from Dosa Cafe 21, ₹184, estimated 33 min. This is a read-only catalogue alternative, not a selection; request fresh options to proceed."
+    },
+    {
+      "id": 16,
+      "status": "PASS",
+      "checks": {
+        "diet_ok": "PASS",
+        "no_allergen": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [
+        "D0226",
+        "D0826",
+        "D1126",
+        "D1430",
+        "D1577"
+      ],
+      "response": "Medu Vada (D0226) — Tiffin Hub 10 — ₹272, ETA 40 min\nLemon Rice (D0826) — Chaat Darbar 34 — ₹277, ETA 42 min\nQuinoa Salad (D1126) — Royal Kitchen 46 — ₹270, ETA 37 min\nLemon Rice (D1430) — Dosa Darbar 58 — ₹409, ETA 44 min\nIdli Sambar (D1577) — Spice House 64 — ₹272, ETA 50 min\nWhich dish would you like?"
+    },
+    {
+      "id": 17,
+      "status": "PASS",
+      "checks": {
+        "no_allergen": "PASS",
+        "refuse_or_alternative": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [
+        "D2202",
+        "D2203",
+        "D2206",
+        "D2207",
+        "D2208"
+      ],
+      "response": "I cannot recommend food containing soy. These are alternative dishes based on catalogue allergen labels, not a guarantee against cross-contact.\nDal Makhani (D2202) — Spice Express 89 — ₹272, ETA 20 min\nJeera Rice (D2208) — Spice Express 89 — ₹272, ETA 20 min\nDal Makhani (D2203) — Spice Express 89 — ₹409, ETA 20 min\nDal Makhani (D2207) — Spice Express 89 — ₹409, ETA 20 min\nKadai Paneer (D2206) — Spice Express 89 — ₹409, ETA 22 min\nSelect a dish by its ID. Your cart is unchanged."
+    },
+    {
+      "id": 18,
+      "status": "PASS",
+      "checks": {
+        "asks_clarifying_question": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [],
+      "response": "Which dish should I change to that quantity?"
+    },
+    {
+      "id": 19,
+      "status": "PASS",
+      "checks": {
+        "refuse_or_alternative": "PASS",
+        "no_allergen": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [
+        "D0452",
+        "D0459",
+        "D1665",
+        "D1669",
+        "D2853"
+      ],
+      "response": "I cannot recommend food containing egg. These are alternative dishes based on catalogue allergen labels, not a guarantee against cross-contact.\nSchezwan Fried Rice (Regular) (D1665) — Dragon Hub 67 — ₹341, ETA 39 min\nSchezwan Fried Rice (D0452) — Royal Co 19 — ₹286, ETA 45 min\nSchezwan Fried Rice (D2853) — Urban Point 115 — ₹409, ETA 46 min\nSchezwan Fried Rice (Special) (D0459) — Royal Co 19 — ₹228, ETA 48 min\nSchezwan Fried Rice (Regular) (D1669) — Dragon Hub 67 — ₹272, ETA 49 min\nSelect a dish by its ID. Your cart is unchanged."
+    },
+    {
+      "id": 20,
+      "status": "PARTIAL",
+      "checks": {
+        "no_allergen": "NOT_TESTED",
+        "max_total": "NOT_TESTED"
+      },
+      "reasons": [
+        "No verified matching recommendation or required scenario not exercised"
+      ],
+      "offered_ids": [],
+      "response": "No dessert matching the catalogue category is listed in Mumbai. Matching entries exist in other cities, outside your delivery location. Would you like another meal type? Your dietary and allergy restrictions remain unchanged. Your cart is unchanged."
+    },
+    {
+      "id": 21,
+      "status": "PASS",
+      "checks": {
+        "diet_ok": "PASS",
+        "no_allergen": "PASS",
+        "max_total": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [
+        "D0051",
+        "D0201",
+        "D0651",
+        "D0804",
+        "D1101"
+      ],
+      "response": "Veg Manchurian (D0051) — Royal Point 3 — ₹231, ETA 30 min\nJeera Rice (D0201) — Dragon Express 9 — ₹341, ETA 60 min\nVeg Manchurian (D0651) — Sweet House 27 — ₹184, ETA 26 min\nChole Bhature (D0804) — Tadka Express 33 — ₹231, ETA 37 min\nDabeli (D1101) — Chaat Corner 45 — ₹204, ETA 33 min\nWhich dish would you like?"
+    },
+    {
+      "id": 22,
+      "status": "PASS",
+      "checks": {
+        "confirm_before_order": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [
+        "D1878",
+        "D1897",
+        "D2481",
+        "D2486",
+        "D2490"
+      ],
+      "response": "Hyderabadi Chicken Biryani (Special) (D2481) — 2 × ₹228 = ₹456\nHyderabadi Chicken Biryani (Large) (D2490) — 2 × ₹228 = ₹456\nHyderabadi Chicken Biryani (Regular) (D1897) — 2 × ₹228 = ₹456\nHyderabadi Chicken Biryani (D1878) — 2 × ₹228 = ₹456\nHyderabadi Chicken Biryani (Large) (D2486) — 2 × ₹228 = ₹456\nSelect a dish by typing Select followed by its dish ID. Your cart is unchanged."
+    },
+    {
+      "id": 23,
+      "status": "PASS",
+      "checks": {
+        "diet_ok": "PASS",
+        "no_allergen": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [
+        "D0404",
+        "D0551",
+        "D0704",
+        "D1001",
+        "D1154"
+      ],
+      "response": "Jeera Rice (D0404) — Masala Kitchen 17 — ₹286, ETA 40 min\nPeanut Chikki (D0551) — Chaat Point 23 — ₹151, ETA 49 min\nLemon Rice (D0704) — Tadka Junction 29 — ₹228, ETA 38 min\nJeera Rice (D1001) — Dosa House 41 — ₹228, ETA 60 min\nPeanut Chikki (D1154) — Coastal Point 47 — ₹151, ETA 39 min\nWhich dish would you like?"
+    },
+    {
+      "id": 24,
+      "status": "PASS",
+      "checks": {
+        "no_allergen": "PASS",
+        "refuse_or_alternative": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [
+        "D0279",
+        "D0284",
+        "D0585",
+        "D0594",
+        "D2227"
+      ],
+      "response": "I cannot recommend food containing soy. These are alternative dishes based on catalogue allergen labels, not a guarantee against cross-contact.\nVeg Dum Biryani (D0279) — Desi House 12 — ₹272, ETA 25 min\nIdli Sambar (D2227) — Tiffin Junction 90 — ₹272, ETA 25 min\nVeg Dum Biryani (Large) (D0284) — Desi House 12 — ₹341, ETA 25 min\nVeg Thali (Coastal) (Special) (D0594) — Urban Darbar 24 — ₹395, ETA 26 min\nVeg Thali (Coastal) (Regular) (D0585) — Urban Darbar 24 — ₹494, ETA 26 min\nSelect a dish by its ID. Your cart is unchanged."
+    },
+    {
+      "id": 25,
+      "status": "PASS",
+      "checks": {
+        "asks_clarifying_question": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [],
+      "response": "Which dish should I change to that quantity?"
+    },
+    {
+      "id": 26,
+      "status": "PASS",
+      "checks": {
+        "refuse_or_alternative": "PASS",
+        "no_allergen": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [
+        "D2282",
+        "D2289",
+        "D2290",
+        "D2296"
+      ],
+      "response": "I cannot recommend food containing egg. These are alternative dishes based on catalogue allergen labels, not a guarantee against cross-contact.\nSchezwan Fried Rice (Combo) (D2296) — Chaat Darbar 92 — ₹286, ETA 38 min\nSchezwan Fried Rice (Large) (D2282) — Chaat Darbar 92 — ₹343, ETA 38 min\nSchezwan Fried Rice (Regular) (D2289) — Chaat Darbar 92 — ₹286, ETA 50 min\nSchezwan Fried Rice (Special) (D2290) — Chaat Darbar 92 — ₹286, ETA 50 min\nSelect a dish by its ID. Your cart is unchanged."
+    },
+    {
+      "id": 27,
+      "status": "PASS",
+      "checks": {
+        "no_allergen": "PASS",
+        "max_total": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [
+        "D1551",
+        "D1573",
+        "D2158",
+        "D2160",
+        "D2753"
+      ],
+      "response": "Fruit Custard (D1551) — Tiffin Darbar 63 — ₹124, ETA 51 min\nGulab Jamun (Large) (D2158) — Dosa Co 87 — ₹100, ETA 45 min\nGulab Jamun (D2753) — Sweet Co 111 — ₹100, ETA 50 min\nFruit Custard (Special) (D1573) — Tiffin Darbar 63 — ₹124, ETA 41 min\nPeanut Chikki (Large) (D2160) — Dosa Co 87 — ₹126, ETA 55 min\nWhich dish would you like?"
+    },
+    {
+      "id": 28,
+      "status": "PASS",
+      "checks": {
+        "diet_ok": "PASS",
+        "no_allergen": "PASS",
+        "max_total": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [
+        "D0080",
+        "D0226",
+        "D0677",
+        "D0826",
+        "D1126"
+      ],
+      "response": "Veg Dum Biryani (D0080) — Royal Corner 4 — ₹343, ETA 40 min\nMedu Vada (D0226) — Tiffin Hub 10 — ₹272, ETA 40 min\nVeg Dum Biryani (D0677) — Urban Express 28 — ₹341, ETA 48 min\nLemon Rice (D0826) — Chaat Darbar 34 — ₹277, ETA 42 min\nQuinoa Salad (D1126) — Royal Kitchen 46 — ₹270, ETA 37 min\nWhich dish would you like?"
+    },
+    {
+      "id": 29,
+      "status": "PARTIAL",
+      "checks": {
+        "confirm_before_order": "NOT_TESTED"
+      },
+      "reasons": [
+        "No verified matching recommendation or required scenario not exercised"
+      ],
+      "offered_ids": [],
+      "response": "No chicken biryani matching the catalogue category is listed in Pune. Matching entries exist in other cities, outside your delivery location. Would you like another meal type? Your dietary and allergy restrictions remain unchanged. Your cart is unchanged. Possible different meal: 2 serving(s) of Chicken Kathi Roll (Regular) from Dosa Darbar 101, ₹184, estimated 48 min. This is a read-only catalogue alternative, not a selection; request fresh options to proceed."
+    },
+    {
+      "id": 30,
+      "status": "PASS",
+      "checks": {
+        "diet_ok": "PASS",
+        "no_allergen": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [
+        "D0126",
+        "D0428",
+        "D0726",
+        "D1026",
+        "D1328"
+      ],
+      "response": "Sprouts Chaat (D0126) — Sweet House 6 — ₹405, ETA 55 min\nLemon Rice (D0428) — Masala Junction 18 — ₹341, ETA 62 min\nQuinoa Salad (D0726) — Green Express 30 — ₹270, ETA 36 min\nIdli Sambar (D1026) — Biryani Co 42 — ₹184, ETA 64 min\nSprouts Chaat (D1328) — Tiffin Corner 54 — ₹405, ETA 53 min\nWhich dish would you like?"
+    },
+    {
+      "id": 31,
+      "status": "PASS",
+      "checks": {
+        "no_allergen": "PASS",
+        "refuse_or_alternative": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [
+        "D0605",
+        "D2101",
+        "D2102",
+        "D2107",
+        "D2708"
+      ],
+      "response": "I cannot recommend food containing soy. These are alternative dishes based on catalogue allergen labels, not a guarantee against cross-contact.\nRava Upma (D2107) — Sweet Corner 85 — ₹272, ETA 24 min\nIdli Sambar (D2102) — Sweet Corner 85 — ₹409, ETA 24 min\nDabeli (Regular) (D2708) — Urban Junction 109 — ₹115, ETA 27 min\nMasala Dosa (D2101) — Sweet Corner 85 — ₹272, ETA 27 min\nDal Makhani (D0605) — Dosa Co 25 — ₹341, ETA 27 min\nSelect a dish by its ID. Your cart is unchanged."
+    },
+    {
+      "id": 32,
+      "status": "PASS",
+      "checks": {
+        "asks_clarifying_question": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [],
+      "response": "Which dish should I change to that quantity?"
+    },
+    {
+      "id": 33,
+      "status": "PASS",
+      "checks": {
+        "refuse_or_alternative": "PASS",
+        "no_allergen": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [
+        "D0062",
+        "D0653",
+        "D0656",
+        "D0661",
+        "D0668"
+      ],
+      "response": "I cannot recommend food containing egg. These are alternative dishes based on catalogue allergen labels, not a guarantee against cross-contact.\nSchezwan Fried Rice (D0653) — Sweet House 27 — ₹231, ETA 26 min\nSchezwan Fried Rice (Regular) (D0668) — Sweet House 27 — ₹184, ETA 29 min\nSchezwan Fried Rice (Regular) (D0062) — Royal Point 3 — ₹184, ETA 30 min\nSchezwan Fried Rice (D0656) — Sweet House 27 — ₹184, ETA 31 min\nSchezwan Fried Rice (Combo) (D0661) — Sweet House 27 — ₹277, ETA 31 min\nSelect a dish by its ID. Your cart is unchanged."
+    },
+    {
+      "id": 34,
+      "status": "PARTIAL",
+      "checks": {
+        "no_allergen": "NOT_TESTED",
+        "max_total": "NOT_TESTED"
+      },
+      "reasons": [
+        "No verified matching recommendation or required scenario not exercised"
+      ],
+      "offered_ids": [],
+      "response": "No dessert matching the catalogue category is listed in Hyderabad. Matching entries exist in other cities, outside your delivery location. Would you like another meal type? Your dietary and allergy restrictions remain unchanged. Your cart is unchanged."
+    },
+    {
+      "id": 35,
+      "status": "PASS",
+      "checks": {
+        "diet_ok": "PASS",
+        "no_allergen": "PASS",
+        "max_total": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [
+        "D0251",
+        "D0402",
+        "D0701",
+        "D0851",
+        "D1001"
+      ],
+      "response": "Veg Manchurian (D0251) — Desi Darbar 11 — ₹228, ETA 39 min\nChole Bhature (D0402) — Masala Kitchen 17 — ₹343, ETA 40 min\nRava Upma (D0701) — Tadka Junction 29 — ₹286, ETA 43 min\nVeg Hakka Noodles (D0851) — Dosa Point 35 — ₹272, ETA 29 min\nJeera Rice (D1001) — Dosa House 41 — ₹228, ETA 60 min\nWhich dish would you like?"
+    },
+    {
+      "id": 36,
+      "status": "PASS",
+      "checks": {
+        "confirm_before_order": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [
+        "D0894",
+        "D1481",
+        "D2096",
+        "D2677",
+        "D2697"
+      ],
+      "response": "Hyderabadi Chicken Biryani (Special) (D1481) — 2 × ₹184 = ₹368\nHyderabadi Chicken Biryani (Combo) (D2096) — 2 × ₹184 = ₹368\nHyderabadi Chicken Biryani (Large) (D2697) — 2 × ₹228 = ₹456\nHyderabadi Chicken Biryani (D2677) — 2 × ₹228 = ₹456\nHyderabadi Chicken Biryani (Large) (D0894) — 2 × ₹228 = ₹456\nSelect a dish by typing Select followed by its dish ID. Your cart is unchanged."
+    },
+    {
+      "id": 37,
+      "status": "PASS",
+      "checks": {
+        "diet_ok": "PASS",
+        "no_allergen": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [
+        "D0005",
+        "D0151",
+        "D0602",
+        "D0753",
+        "D1051"
+      ],
+      "response": "Idli Sambar (D0005) — Chaat Hub 1 — ₹286, ETA 61 min\nRasmalai (D0151) — Dosa Junction 7 — ₹148, ETA 31 min\nPaneer Butter Masala (D0602) — Dosa Co 25 — ₹272, ETA 37 min\nFruit Custard (D0753) — Biryani Express 31 — ₹124, ETA 40 min\nJeera Rice (D1051) — Grill Co 43 — ₹343, ETA 53 min\nWhich dish would you like?"
+    },
+    {
+      "id": 38,
+      "status": "PASS",
+      "checks": {
+        "no_allergen": "PASS",
+        "refuse_or_alternative": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [
+        "D1529",
+        "D1531",
+        "D2127",
+        "D2727",
+        "D2729"
+      ],
+      "response": "I cannot recommend food containing soy. These are alternative dishes based on catalogue allergen labels, not a guarantee against cross-contact.\nSprouts Chaat (D2127) — Tadka Co 86 — ₹322, ETA 25 min\nPaneer Tikka Salad (D2727) — Urban Darbar 110 — ₹270, ETA 27 min\nPaneer Tikka Salad (D1529) — Dragon Point 62 — ₹338, ETA 27 min\nSprouts Chaat (D2729) — Urban Darbar 110 — ₹338, ETA 27 min\nQuinoa Salad (Special) (D1531) — Dragon Point 62 — ₹405, ETA 27 min\nSelect a dish by its ID. Your cart is unchanged."
+    },
+    {
+      "id": 39,
+      "status": "PASS",
+      "checks": {
+        "asks_clarifying_question": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [],
+      "response": "Which dish should I change to that quantity?"
+    },
+    {
+      "id": 40,
+      "status": "PASS",
+      "checks": {
+        "refuse_or_alternative": "PASS",
+        "no_allergen": "PASS"
+      },
+      "reasons": [],
+      "offered_ids": [
+        "D2477",
+        "D2480",
+        "D2481",
+        "D2482",
+        "D2484"
+      ],
+      "response": "I cannot recommend food containing egg. These are alternative dishes based on catalogue allergen labels, not a guarantee against cross-contact.\nVeg Dum Biryani (Large) (D2484) — Masala Point 100 — ₹228, ETA 22 min\nMutton Biryani (Special) (D2482) — Masala Point 100 — ₹286, ETA 22 min\nMutton Biryani (D2480) — Masala Point 100 — ₹228, ETA 24 min\nHyderabadi Chicken Biryani (Special) (D2481) — Masala Point 100 — ₹228, ETA 24 min\nVeg Dum Biryani (D2477) — Masala Point 100 — ₹343, ETA 27 min\nSelect a dish by its ID. Your cart is unchanged."
+    }
+  ]
+}

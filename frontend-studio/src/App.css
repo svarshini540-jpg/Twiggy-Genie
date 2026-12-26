@@ -182,3 +182,40 @@
     border-right-color: var(--border);
   }
 }
+
+/* v10.2 isolated evaluator access */
+.demo-access {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(160,120,90,.25);
+}
+
+.demo-access > span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  opacity: .75;
+}
+
+.demo-access .demo-access-button {
+  background: linear-gradient(135deg,#392319,#21140f);
+  color: #ffdfbd;
+  border: 1px solid #ad7448;
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-weight: 600;
+  transition: transform .2s, border-color .2s;
+}
+
+.demo-access .demo-access-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #ef9a50;
+}
+
+.demo-access > small {
+  font-size: 11px;
+  line-height: 1.6;
+  opacity: .8;
+}
